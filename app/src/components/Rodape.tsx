@@ -18,6 +18,7 @@ function Contato() {
       <p className="font-bold">Fale com a NUY Health</p>
       <p className="texto mt-2 text-[.95rem]">Itabaiana/SE</p>
       <ul className="m-0 mt-3 grid list-none gap-1 p-0">
+        <li><a className="inline-block py-[.5rem] font-bold text-branco no-underline hover:text-laranja" href="tel:+5579991146836">(79) 99114-6836</a></li>
         <li><a className="inline-block py-[.5rem] font-bold text-branco no-underline hover:text-laranja" href="mailto:comercial@nuyhealth.com.br">comercial@nuyhealth.com.br</a></li>
       </ul>
       <div className="mt-4 flex flex-wrap gap-2">
