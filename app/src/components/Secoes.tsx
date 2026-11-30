@@ -36,7 +36,7 @@ export function Bonus() {
     <section className="secao" id="parceiros" aria-labelledby="bonus-titulo" data-cor="#2a0f1c" data-indice="04" data-nome="Parceiros">
       <div className="grid items-center gap-8 nv:grid-cols-[1.15fr_1fr] nv:gap-[clamp(2rem,6vw,6rem)]">
         <div className="moldura aspect-[4/5] nv:order-2 nv:aspect-[5/6]" data-revela-img>
-          <VideoFundo deriva="31s" style={{ objectPosition: '60% 50%' }} src={videoEsporte('natacao')} poster="/img/esportes/natacao-poster.webp" data-zoom aria-hidden="true" />
+          <VideoFundo deriva="31s" style={{ objectPosition: '60% 50%' }} src={videoEsporte('natacao')} poster="img/esportes/natacao-poster.webp" data-zoom aria-hidden="true" />
         </div>
         <div>
           <Rotulo n="04">Parceiros · Itabaiana/SE</Rotulo>
@@ -67,7 +67,7 @@ export function Historia() {
     <section className="historia" id="historia" aria-labelledby="historia-titulo" data-cor="#07090A" data-indice="05" data-nome="História">
       <div className="palco">
         <div className="absolute inset-0 -z-2" aria-hidden="true">
-          <VideoFundo className="size-full object-cover" deriva="27s" src={videoEsporte('volei')} poster="/img/esportes/volei-poster.webp" data-hist-img />
+          <VideoFundo className="size-full object-cover" deriva="27s" src={videoEsporte('volei')} poster="img/esportes/volei-poster.webp" data-hist-img />
         </div>
         <div className="px-lado" data-hist-texto>
           <Rotulo n="05">Sua cidade, sua rede</Rotulo>
@@ -81,10 +81,10 @@ export function Historia() {
 
 
 const CARTOES = [
-  { href: '#historia', img: '/img/nuyvii/explore-comunidade.webp', w: 896, h: 1200, pos: '50% 50%', titulo: 'Comunidade', texto: 'Feed, stories e chat com quem treina com você.' },
-  { href: '#videos', img: '/img/nuyvii/explore-performance.webp', w: 896, h: 1200, pos: '50% 50%', titulo: 'Performance e IA', texto: 'Foto do prato, Personal IA e evolução no avatar 3D.' },
-  { href: '#premium', img: '/img/nuyvii/explore-gamificacao.webp', w: 896, h: 1200, pos: '50% 50%', titulo: 'Gamificação', texto: 'Missões, sequência de dias e ranking entre amigos.' },
-  { href: '#loja', img: '/img/nuyvii/explore-loja.webp', w: 896, h: 1200, pos: '50% 50%', titulo: 'Loja', texto: 'Equipamento com vantagens para assinantes.' },
+  { href: '#historia', img: 'img/nuyvii/explore-comunidade.webp', w: 896, h: 1200, pos: '50% 50%', titulo: 'Comunidade', texto: 'Feed, stories e chat com quem treina com você.' },
+  { href: '#videos', img: 'img/nuyvii/explore-performance.webp', w: 896, h: 1200, pos: '50% 50%', titulo: 'Performance e IA', texto: 'Foto do prato, Personal IA e evolução no avatar 3D.' },
+  { href: '#premium', img: 'img/nuyvii/explore-gamificacao.webp', w: 896, h: 1200, pos: '50% 50%', titulo: 'Gamificação', texto: 'Missões, sequência de dias e ranking entre amigos.' },
+  { href: '#loja', img: 'img/nuyvii/explore-loja.webp', w: 896, h: 1200, pos: '50% 50%', titulo: 'Loja', texto: 'Equipamento com vantagens para assinantes.' },
 ];
 
 // no computador (a partir de 1024px) o Explore é uma grade em blocos, não um carrossel (lido ao abrir a página)
@@ -126,8 +126,8 @@ export function Explore() {
 }
 
 const PRODUTOS = [
-  { img: '/img/nuyvii/loja-calcados.webp', w: 1200, h: 896, alt: 'Vendedor mostra um tênis de corrida a uma cliente na loja', titulo: 'Calçados', texto: 'Tênis de corrida, treino e quadra, com ajuda para escolher o seu.' },
-  { img: '/img/nuyvii/loja-roupas.webp', w: 1200, h: 896, alt: 'Prateleiras com camisetas dobradas, garrafas e bolas', titulo: 'Roupas e acessórios', texto: 'Camisetas, garrafas, bolas e mais. Vantagens para assinantes.' },
+  { img: 'img/nuyvii/loja-calcados.webp', w: 1200, h: 896, alt: 'Vendedor mostra um tênis de corrida a uma cliente na loja', titulo: 'Calçados', texto: 'Tênis de corrida, treino e quadra, com ajuda para escolher o seu.' },
+  { img: 'img/nuyvii/loja-roupas.webp', w: 1200, h: 896, alt: 'Prateleiras com camisetas dobradas, garrafas e bolas', titulo: 'Roupas e acessórios', texto: 'Camisetas, garrafas, bolas e mais. Vantagens para assinantes.' },
 ];
 
 /* 9. Loja */
@@ -158,7 +158,7 @@ export function Baixar() {
   return (
     <section className="faixa" id="baixar" aria-labelledby="baixar-titulo" data-cor="#07090A" data-indice="09" data-nome="Lançamento">
       <div className="absolute inset-0 -z-2" aria-hidden="true">
-        <VideoFundo className="size-full object-cover" deriva="29s" src={videoEsporte('corrida')} poster="/img/esportes/corrida-poster.webp" data-paralaxe />
+        <VideoFundo className="size-full object-cover" deriva="29s" src={videoEsporte('corrida')} poster="img/esportes/corrida-poster.webp" data-paralaxe />
       </div>
       <div>
         <Rotulo n="09">Pré-lançamento · Itabaiana/SE</Rotulo>
@@ -174,9 +174,9 @@ export function Baixar() {
 }
 
 const NOTICIAS = [
-  { img: '/img/esportes/centro.webp', w: 947, h: 530, titulo: 'Título da notícia 1' },
-  { img: '/img/esportes/orientacao.webp', w: 947, h: 527, titulo: 'Título da notícia 2' },
-  { img: '/img/esportes/nutricao.webp', w: 900, h: 542, titulo: 'Título da notícia 3' },
+  { img: 'img/esportes/centro.webp', w: 947, h: 530, titulo: 'Título da notícia 1' },
+  { img: 'img/esportes/orientacao.webp', w: 947, h: 527, titulo: 'Título da notícia 2' },
+  { img: 'img/esportes/nutricao.webp', w: 900, h: 542, titulo: 'Título da notícia 3' },
 ];
 
 /* 10. Novidades (notícias ainda são espaço reservado: o cliente vai enviar as reais) */

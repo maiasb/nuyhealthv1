@@ -3,7 +3,7 @@ export const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const celular = matchMedia('(max-width: 767px)').matches;
 // Vídeos de fundo dos esportes: no celular, a versão de 540p (~1,2 MB) no lugar da de 720p (~5 MB),
 // que demorava demais na rede móvel e parecia não carregar
-export const videoEsporte = (nome: 'ciclismo' | 'corrida' | 'natacao' | 'volei') => `/video/esportes/${nome}${celular ? '-cel' : ''}.mp4`;
+export const videoEsporte = (nome: 'ciclismo' | 'corrida' | 'natacao' | 'volei') => `video/esportes/${nome}${celular ? '-cel' : ''}.mp4`;
 // celular e tablet: menos animação presa à rolagem
 export const leve = matchMedia('(max-width: 1023px), (pointer: coarse)').matches;
 // aparelhos fracos (poucos núcleos, pouca memória ou economia de dados) ficam sem as fibras

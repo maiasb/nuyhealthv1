@@ -28,7 +28,7 @@ function Contato() {
   );
 }
 
-const links = [['#videos', 'Fique por dentro'], ['#premium', 'Planos'], ['#explore', 'Explore'], ['#loja', 'Loja'], ['#parceiros', 'Parceiros'], ['#duvidas', 'Dúvidas'], ['/politica-de-privacidade.html', 'Política de privacidade'], ['/termos-de-uso.html', 'Termos de uso']];
+const links = [['#videos', 'Fique por dentro'], ['#premium', 'Planos'], ['#explore', 'Explore'], ['#loja', 'Loja'], ['#parceiros', 'Parceiros'], ['#duvidas', 'Dúvidas'], ['politica-de-privacidade.html', 'Política de privacidade'], ['termos-de-uso.html', 'Termos de uso']];
 
 /* 11. Rodapé */
 export default function Rodape() {
@@ -36,11 +36,11 @@ export default function Rodape() {
     <footer id="contato" className="border-t border-[rgba(255,255,255,.08)] bg-rodape px-lado pt-[clamp(4rem,8vw,6rem)] pb-10">
       <div className="grid gap-10 nv:grid-cols-[1.2fr_1fr_1fr]">
         <div>
-          <img src="/img/logo-header.webp" alt="NUY Health" width="160" height="66" style={{ height: 40, width: 'auto' }} />
+          <img src="img/logo-header.webp" alt="NUY Health" width="160" height="66" style={{ height: 40, width: 'auto' }} />
           <p className="texto mt-4 text-[.95rem]">Conexões para viver melhor.</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <LinkLoja loja="ios" className="inline-flex rounded-[.6rem] transition-transform duration-200 ease-entra hover:-translate-y-[2px]"><img className="h-12 w-auto" src="/img/lojas/app-store.svg" alt="App Store, no lançamento" height="48" /></LinkLoja>
-            <LinkLoja loja="android" className="inline-flex rounded-[.6rem] transition-transform duration-200 ease-entra hover:-translate-y-[2px]"><img className="h-12 w-auto" src="/img/lojas/google-play.png" alt="Google Play, no lançamento" height="48" /></LinkLoja>
+            <LinkLoja loja="ios" className="inline-flex rounded-[.6rem] transition-transform duration-200 ease-entra hover:-translate-y-[2px]"><img className="h-12 w-auto" src="img/lojas/app-store.svg" alt="App Store, no lançamento" height="48" /></LinkLoja>
+            <LinkLoja loja="android" className="inline-flex rounded-[.6rem] transition-transform duration-200 ease-entra hover:-translate-y-[2px]"><img className="h-12 w-auto" src="img/lojas/google-play.png" alt="Google Play, no lançamento" height="48" /></LinkLoja>
           </div>
         </div>
         <Contato />

@@ -4,10 +4,10 @@ export const DESCONTO_ANUAL = 0.20;
 export type Plano = { id: string; nome: string; mensal: number; texto: string; cta: string; capa: string; destaque?: string };
 
 export const PLANOS: Plano[] = [
-  { id: 'gratuito', nome: 'Gratuito', mensal: 0,     texto: 'Para começar a treinar com a comunidade.',        cta: 'Começar grátis', capa: '/img/esportes/ciclismo.webp' },
-  { id: 'silver',   nome: 'Silver',   mensal: 19.90, texto: 'Mais conexões e o Personal IA no dia a dia.',     cta: 'Assinar Silver', capa: '/img/esportes/academia.webp' },
-  { id: 'gold',     nome: 'Gold',     mensal: 39.90, texto: 'IA completa, avatar 3D e prioridade nas quadras.', cta: 'Assinar Gold', capa: '/img/esportes/natacao.webp', destaque: 'Mais completo' },
-  { id: 'premium',  nome: 'Premium',  mensal: 69.90, texto: 'Tudo do Gold, com atendimento prioritário.', cta: 'Assinar Premium', capa: '/img/esportes/orientacao.webp' },
+  { id: 'gratuito', nome: 'Gratuito', mensal: 0,     texto: 'Para começar a treinar com a comunidade.',        cta: 'Começar grátis', capa: 'img/esportes/ciclismo.webp' },
+  { id: 'silver',   nome: 'Silver',   mensal: 19.90, texto: 'Mais conexões e o Personal IA no dia a dia.',     cta: 'Assinar Silver', capa: 'img/esportes/academia.webp' },
+  { id: 'gold',     nome: 'Gold',     mensal: 39.90, texto: 'IA completa, avatar 3D e prioridade nas quadras.', cta: 'Assinar Gold', capa: 'img/esportes/natacao.webp', destaque: 'Mais completo' },
+  { id: 'premium',  nome: 'Premium',  mensal: 69.90, texto: 'Tudo do Gold, com atendimento prioritário.', cta: 'Assinar Premium', capa: 'img/esportes/orientacao.webp' },
 ];
 
 // [recurso, Gratuito, Silver, Gold, Premium]: true = incluído, false = não, texto = detalhe

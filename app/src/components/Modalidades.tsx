@@ -16,12 +16,12 @@ type Esporte = { k: string; nome: string; desc: string; foto: string | null; pos
 // Fotos verticais (3:4) geradas no Google Flow (Nano Banana 2.1) em 27/11/2026; originais em assets/flow-imagens/modalidades/.
 // Se alguma faltar no futuro, use foto: null e aparece o espaço reservado.
 const ESPORTES: Esporte[] = [
-  { k: 'corrida', nome: 'Corrida', desc: 'Grupos para treinar no seu ritmo', foto: '/img/modalidades/corrida.webp', pos: '50% 60%' },
-  { k: 'volei', nome: 'Vôlei', desc: 'Feche o time e reserve a quadra', foto: '/img/modalidades/volei.webp', pos: '50% 40%' },
-  { k: 'futebol', nome: 'Futebol', desc: 'Complete a pelada da semana', foto: '/img/modalidades/futebol.webp', pos: '50% 50%' },
-  { k: 'pedal', nome: 'Ciclismo', desc: 'Pedais e rotas com quem sai cedo', foto: '/img/modalidades/pedal.webp', pos: '50% 55%' },
-  { k: 'natacao', nome: 'Natação', desc: 'Parceiros e horários de piscina', foto: '/img/modalidades/natacao.webp', pos: '50% 50%' },
-  { k: 'academia', nome: 'Academia', desc: 'Treino com IA e com companhia', foto: '/img/modalidades/academia.webp', pos: '50% 50%' },
+  { k: 'corrida', nome: 'Corrida', desc: 'Grupos para treinar no seu ritmo', foto: 'img/modalidades/corrida.webp', pos: '50% 60%' },
+  { k: 'volei', nome: 'Vôlei', desc: 'Feche o time e reserve a quadra', foto: 'img/modalidades/volei.webp', pos: '50% 40%' },
+  { k: 'futebol', nome: 'Futebol', desc: 'Complete a pelada da semana', foto: 'img/modalidades/futebol.webp', pos: '50% 50%' },
+  { k: 'pedal', nome: 'Ciclismo', desc: 'Pedais e rotas com quem sai cedo', foto: 'img/modalidades/pedal.webp', pos: '50% 55%' },
+  { k: 'natacao', nome: 'Natação', desc: 'Parceiros e horários de piscina', foto: 'img/modalidades/natacao.webp', pos: '50% 50%' },
+  { k: 'academia', nome: 'Academia', desc: 'Treino com IA e com companhia', foto: 'img/modalidades/academia.webp', pos: '50% 50%' },
 ];
 
 const Seta = () => <svg className="m-seta" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" /></svg>;
