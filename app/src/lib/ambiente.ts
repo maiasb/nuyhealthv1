@@ -19,4 +19,4 @@ export const LINKS_APP = { ios: '#', android: '#' } as const;
 export const LOGIN_URL = '#';
 
 // Redes sociais da NUY Health (o cliente vai enviar). Enquanto estiverem vazias, o ícone aparece sem link.
-export const REDES = { instagram: '', facebook: '', linkedin: '' };
+export const REDES = { instagram: '', facebook: '', tiktok: '', youtube: '' };

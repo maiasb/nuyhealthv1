@@ -9,7 +9,8 @@
 - Lista de fornecedores na política (seção 7): hoje só FormSubmit. Completar com a validação jurídica: hospedagem (Vercel, EUA), e-mail do domínio (Hostinger), Google Fonts nas páginas antigas versao-2/versao-anterior (só v1) e os fornecedores do app (pagamento, IA, videochamada, mensagens, análise) quando forem contratados.
 
 - SEO/domínio: definir o domínio final. Então: trocar `noindex` em `app/index.html` (e nas páginas legais, após revisão jurídica), adicionar `canonical`, `og:url`, `og:image`/`twitter:image` (imagem 1200x630 a criar), `sitemap.xml` e a linha `Sitemap:` no `app/public/robots.txt`; enviar o sitemap no Search Console.
-- JSON-LD atual é `Organization` (sem endereço). Quando houver endereço/horário reais, migrar para `LocalBusiness` e criar o Perfil da Empresa no Google (NAP igual ao site).
+- JSON-LD atual é `Organization`. Endereço não será publicado (decisão de 2026-11-30). Cliente informar horário e redes sociais: então acrescentar `sameAs`, preencher os endereços em `REDES` (`app/src/lib/ambiente.ts`) para ligar os ícones da seção de parceiros (Instagram, Facebook, TikTok e YouTube, hoje sem link) e criar o Perfil da Empresa no Google como empresa que atende na região (telefone igual ao site; o cadastro do CNPJ está com (79) 9114-6836, sem o 9).
+- Revisão jurídica de `app/termos-de-uso.html` e `app/politica-de-privacidade.html`; depois trocar `noindex,nofollow` por `index,follow` nelas.
 - Performance: `favicon-512.png` (200 KB) e `logo-hero.webp` (103 KB) já estão bem comprimidos (reencode ganhou <5%); só reduzir com outra arte. Medir Lighthouse mobile (mediana de 3) e CrUX ~28 dias após publicar.
 
 - Vercel (conta maiasb): suspensa por falta de forma de pagamento (402); depois de regularizar, criar projetos ligados a `maiasb/nuyhealthv1` (root `app`) e `maiasb/nuyhealthv2`.
@@ -18,6 +19,8 @@
 - Pedido do Igor (WhatsApp, 2026-11-30): renomear `nuyhealth.vercel.app` → `nuyhealthv1` e `nuy4.vercel.app` → `nuyhealthv2` (configuração na Vercel, não no código).
 
 ## Feito
+
+- 2026-11-30: ícones de redes na seção de parceiros: Instagram, Facebook, TikTok e YouTube (LinkedIn removido), sem link até o cliente enviar os endereços.
 
 - 2026-11-30: política de privacidade sem a seção do encarregado (contato: comercial@nuyhealth.com.br), FormSubmit na lista de fornecedores, idade mínima 18.
 
