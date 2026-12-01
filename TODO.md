@@ -16,6 +16,8 @@
 
 ## Feito
 
+- 2026-11-30: data de publicação dos termos e da política preenchida (30/11/2026). Regra: atualizar para o dia do push quando o dia mudar.
+
 - 2026-11-30: razão social (ORBE SOLUÇÕES TECNOLÓGICAS LTDA) e CNPJ 70.178.097/0001-02 preenchidos em termos de uso e política de privacidade. Endereço da sede não publicado (decisão de 2026-11-30); trecho "com sede em" removido da política. Idade mínima nos termos: 18 anos.
 
 - 2026-11-30: varredura de desempenho e SEO técnico (`app/index.html`, `app/vercel.json`, `app/public/robots.txt`): title/description reais, Open Graph sem URL/imagem, JSON-LD Organization, preload do pôster e do logo do LCP, cache longo em `/assets` e 7 dias em `/img|video|js|css`; `noindex` mantido de propósito (pré-lançamento).
