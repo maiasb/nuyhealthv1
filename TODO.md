@@ -4,7 +4,10 @@
 
 ## Pendente
 
-- Política de privacidade (`app/`): preencher `[NOME DO ENCARREGADO]`, `[E-MAIL DO ENCARREGADO]` e `[LISTA DE FORNECEDORES E PAÍSES]` (cliente/jurídico).
+- Encarregado de dados (validar com advogado/lgpd-specialist): seção removida da política em 2026-11-30 e contato dos direitos do titular trocado por comercial@nuyhealth.com.br. Decidir se a ORBE (ME) está dispensada pela Resolução CD/ANPD nº 2/2022 — a dispensa não vale para tratamento de alto risco (dados de saúde do app). Se não estiver, indicar o encarregado e recolocar a seção com nome e e-mail.
+- FormSubmit (provisório): adotado nos formulários e citado na política (seções 2 e 7). O site do fornecedor (operado sob a marca Devro LABS) não informa país, servidores nem retenção dos envios. Reavaliar por alternativa com garantias claras (ex.: endpoint próprio na Vercel enviando por e-mail transacional) quando houver backend ou antes do lançamento.
+- Lista de fornecedores na política (seção 7): hoje só FormSubmit. Completar com a validação jurídica: hospedagem (Vercel, EUA), e-mail do domínio (Hostinger), Google Fonts nas páginas antigas versao-2/versao-anterior (só v1) e os fornecedores do app (pagamento, IA, videochamada, mensagens, análise) quando forem contratados.
+
 - SEO/domínio: definir o domínio final. Então: trocar `noindex` em `app/index.html` (e nas páginas legais, após revisão jurídica), adicionar `canonical`, `og:url`, `og:image`/`twitter:image` (imagem 1200x630 a criar), `sitemap.xml` e a linha `Sitemap:` no `app/public/robots.txt`; enviar o sitemap no Search Console.
 - JSON-LD atual é `Organization` (sem endereço). Quando houver endereço/horário reais, migrar para `LocalBusiness` e criar o Perfil da Empresa no Google (NAP igual ao site).
 - Performance: `favicon-512.png` (200 KB) e `logo-hero.webp` (103 KB) já estão bem comprimidos (reencode ganhou <5%); só reduzir com outra arte. Medir Lighthouse mobile (mediana de 3) e CrUX ~28 dias após publicar.
@@ -15,6 +18,8 @@
 - Pedido do Igor (WhatsApp, 2026-11-30): renomear `nuyhealth.vercel.app` → `nuyhealthv1` e `nuy4.vercel.app` → `nuyhealthv2` (configuração na Vercel, não no código).
 
 ## Feito
+
+- 2026-11-30: política de privacidade sem a seção do encarregado (contato: comercial@nuyhealth.com.br), FormSubmit na lista de fornecedores, idade mínima 18.
 
 - 2026-11-30: fontes Archivo/Manrope autohospedadas em `app/public/fonts/` (home e páginas legais, sem Google Fonts; cache 1 ano em `vercel.json`); `favicon.ico` só com 16/32/48 px (105 KB → 7 KB, quadros originais); vídeos desktop de esportes reencodados H.264 CRF 26 (20,8 MB → 10,8 MB, SSIM ≥ 0,974); avisos do oxlint zerados (`Secoes.tsx`, `nuy-contato.js`).
 
