@@ -54,7 +54,7 @@ export function Bonus() {
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <LinkLogin className="bt bt-claro" tipo="parceiro">Quero ser parceiro</LinkLogin>
           </div>
-          <p className="texto mt-4 text-[.92rem]">Comercial: <a className="inline-block py-3 font-bold text-branco" href="mailto:comercial@nuyhealth.com.br">comercial@nuyhealth.com.br</a> · <a className="inline-block py-3 font-bold text-branco" href="tel:+5579991146836">(79) 99114-6836</a></p>
+          <p className="texto mt-4 text-[.92rem]">Comercial: <a className="inline-block py-3 font-bold text-branco" href="mailto:comercial@nuyhealth.com.br">comercial@nuyhealth.com.br</a> · <a className="inline-block py-3 font-bold text-branco" href="tel:+5579991146836">(79) 99114-6836</a> · <a className="inline-block py-3 font-bold text-branco" href="https://wa.me/5579991146836" target="_blank" rel="noopener">WhatsApp<span className="sr-only"> (abre em nova aba)</span></a></p>
           <Redes />
         </div>
       </div>

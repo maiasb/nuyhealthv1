@@ -3,6 +3,17 @@
 ## Em andamento
 
 ## Pendente
+- Revisão (opcionais): cursor pula para o fim ao editar no meio do telefone; "+55" digitado à mão é cortado pela máscara; reverificar em aparelho real/Safari o foco ao fechar o modal.
+- Revisão (opcional): link `#videos` em `app/src/lib/movimento.ts` não move o foco nem atualiza o hash e ignora Ctrl/Cmd+clique.
+
+- UX-02/QA-05: cabeçalho sem CTA; celular sem menu; menu desktop sem Parceiros e Dúvidas.
+- UX-01: primeira tela não diz o que é a NUY (h1 só logo); duas assinaturas concorrentes.
+- UX-03: CTAs da abertura somem cedo — ~3 telas sem CTA.
+- QA-06: `site/versao-2.html` e `versao-anterior.html` publicadas com vídeos em 404 — despublicar ou corrigir.
+- Retirar o aviso "Versão preliminar, em revisão" das páginas legais após a revisão do advogado. Validar com advogado: exceção de guarda por obrigação legal e eliminação de dados de menor (Política §11, comentário no HTML).
+- Política §2 reflete o formulário atual; se `nuy-contato.js` mudar (campos, cidade, FormSubmit), reajustar a política no mesmo trabalho.
+- Antes de divulgar (v1 e v2): envio de teste combinado com o cliente (ativa o FormSubmit e valida sucesso/erro).
+- Demais achados (médios/baixos): `docs/ux/2026-11-30-auditoria-ux.md` e `docs/qa/2026-11-30-exploratorio.md`.
 
 - Encarregado de dados (validar com advogado/lgpd-specialist): seção removida da política em 2026-11-30 e contato dos direitos do titular trocado por comercial@nuyhealth.com.br. Decidir se a ORBE (ME) está dispensada pela Resolução CD/ANPD nº 2/2022 — a dispensa não vale para tratamento de alto risco (dados de saúde do app). Se não estiver, indicar o encarregado e recolocar a seção com nome e e-mail.
 - FormSubmit (provisório): adotado nos formulários e citado na política (seções 2 e 7). O site do fornecedor (operado sob a marca Devro LABS) não informa país, servidores nem retenção dos envios. Reavaliar por alternativa com garantias claras (ex.: endpoint próprio na Vercel enviando por e-mail transacional) quando houver backend ou antes do lançamento.
@@ -19,6 +30,16 @@
 - Pedido do Igor (WhatsApp, 2026-11-30): renomear `nuyhealth.vercel.app` → `nuyhealthv1` e `nuy4.vercel.app` → `nuyhealthv2` (configuração na Vercel, não no código).
 
 ## Feito
+
+- 2026-12-01: aviso das páginas legais trocado de "Modelo para revisão jurídica" para "Versão preliminar, em revisão. Pode ser atualizada antes do lançamento." Retirar após a revisão do advogado ou na publicação definitiva.
+
+- 2026-12-01: pós-revisão (dev-reviewer): máscara do WhatsApp só descarta o 55 com "+" ou entrada de uma vez (colar/autopreencher), preservando DDD 55; `nuy-contato.js?v=2` em `app/index.html` contra cache; indentação. Veredito do revisor: pode ir para commit.
+
+- 2026-12-01: correções de QA/UX do formulário e da navegação (`app/public/js/nuy-contato.js`, `app/src/lib/movimento.ts`, `Rodape.tsx`, `Secoes.tsx`): WhatsApp validado por dígitos (DDD + 10–11 dígitos, +55 descartado, máscara) com erro junto ao campo (aria-invalid/aria-describedby, foco no primeiro inválido); fundo do modal só fecha se o clique começou nele; foco volta ao botão de origem; "Fique por dentro" (e o bloco Performance e IA do Explore) rola até a seção 01; sucesso com foco no título e botão "Voltar ao site"; link `wa.me` no rodapé e em Parceiros (QA-01, QA-02/UX-07, QA-03, QA-04, UX-08/UX-09, UX-14). Resta reverificar o QA-03 em aparelho/navegador real (no Chrome headless o foco já voltava; o código agora reforça o retorno).
+
+- 2026-12-01: Termos §2 e Política §11 (v1 e v2): idade mínima 18 anos, sem exceção para adolescentes; §11 diz que menores não são público-alvo e que dados de menor identificados serão eliminados. Política §2 (v1): coleta do site descrita conforme o formulário (campos, Itabaiana/SE fixo, tipo de contato, data, página de origem, opção de novidades pelo WhatsApp). Data atualizada para 01/12/2026. Texto continua rascunho pendente de revisão jurídica.
+
+- 2026-12-01: auditoria UI/UX (dev-uiux, estática) e QA exploratório (dev-qa, Chrome) da v1 — `docs/ux/2026-11-30-auditoria-ux.md`, `docs/qa/2026-11-30-exploratorio.md`. Parecer QA: GO com ressalvas (sem divulgação ampla até QA-01).
 
 - 2026-11-30: ícones de redes na seção de parceiros: Instagram, Facebook, TikTok e YouTube (LinkedIn removido), sem link até o cliente enviar os endereços.
 

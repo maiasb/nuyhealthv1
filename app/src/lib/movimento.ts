@@ -9,6 +9,8 @@ gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 // rolagem suave atual (só no computador com mouse); o botão "voltar ao topo" usa
 let rolagemSuave: Lenis | null = null;
+// fim da troca em profundidade abertura → seção 01 (só no computador): âncora #videos tem que parar aqui, não no início da troca
+let fimTrocaAbertura: ScrollTrigger | null = null;
 export function voltarAoTopo() {
   if (rolagemSuave) rolagemSuave.scrollTo(0, { duration: 1.6 });
   else scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -79,6 +81,16 @@ export function iniciarMovimento(): () => void {
 
   const mm = gsap.matchMedia();
   limpezas.push(() => mm.revert());
+
+  // Link para #videos: com a abertura presa pelo pin, a âncora cairia no começo da troca (cena anterior).
+  const irParaVideos = (e: MouseEvent) => {
+    if (!fimTrocaAbertura || !(e.target instanceof Element) || !e.target.closest('a[href="#videos"]')) return;
+    e.preventDefault(); e.stopPropagation();
+    const y = fimTrocaAbertura.end;
+    if (rolagemSuave) rolagemSuave.scrollTo(y); else scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  document.addEventListener('click', irParaVideos, true);
+  limpezas.push(() => document.removeEventListener('click', irParaVideos, true));
 
   // Rolagem suave só no computador com mouse
   mm.add('(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
@@ -242,9 +254,10 @@ export function iniciarMovimento(): () => void {
         .fromTo(sA, { scale: 1, autoAlpha: 1, transformOrigin: origemA }, { scale: 1.2, autoAlpha: 0, transformOrigin: origemA, duration: resto * .44, ease: 'power2.in' }, pausa)
         .fromTo(eC, { scale: .86, autoAlpha: 0, transformOrigin: origemC }, { scale: 1, autoAlpha: 1, transformOrigin: origemC, duration: resto * .5, ease: 'power2.out' }, pausa + resto * .5);
       linhas.push(tl);
+      fimTrocaAbertura = tl.scrollTrigger ?? null;
     });
     ScrollTrigger.refresh();
-    return () => { ScrollTrigger.removeEventListener('refreshInit', limpar); ScrollTrigger.removeEventListener('refresh', redesenhar); limpar(); };
+    return () => { fimTrocaAbertura = null; ScrollTrigger.removeEventListener('refreshInit', limpar); ScrollTrigger.removeEventListener('refresh', redesenhar); limpar(); };
   });
 
   // Recalcula depois das fontes e imagens

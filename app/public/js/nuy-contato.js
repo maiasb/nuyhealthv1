@@ -53,6 +53,8 @@ const css = `
 .nf .nf-enviar{min-height:52px;border:0;border-radius:calc(var(--nf-raio,18px) - 8px);background:${COR};color:#0B0D0E;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
 .nf .nf-enviar:disabled{opacity:.6;cursor:wait}
 .nf .nf-msg{min-height:20px;font-size:14px;font-weight:600;margin:0}
+.nf .nf-err{color:#FF8A7A;font-size:13px;font-weight:600}
+.nf .nf-voltar{margin-top:18px;padding:0 24px}
 .nf .nf-msg.erro{color:#FF8A7A}.nf .nf-msg.certo{color:${COR}}
 .nf .nf-fechar{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.06);color:#F4F7F5;font-size:22px;line-height:1;cursor:pointer}
 .nf .nf-alt{margin:14px 0 0;font-size:13.5px;color:#A3ABA8;text-align:center}
@@ -113,7 +115,7 @@ const local = `
         <input type="hidden" name="Cidade" value="${CIDADE}">
         <input type="hidden" name="Estado" value="${ESTADO}">
       </div>`;
-const zap = `<label><span>WhatsApp com DDD${ast}</span><input name="WhatsApp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(79) 9 0000-0000" pattern="[\\d\\s()+.-]{10,}" required></label>`;
+const zap = `<label><span>WhatsApp com DDD${ast}</span><input name="WhatsApp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(79) 99999-9999" required data-tel></label>`;
 const novidades = `<label class="nf-ok"><input type="checkbox" name="Receber novidades pelo WhatsApp" value="Sim"> <span>Quero receber novidades e oportunidades da NUY pelo WhatsApp.</span></label>`;
 
 const FORMS = {
@@ -187,7 +189,13 @@ function montar() {
   </div>`;
   document.body.appendChild(fundo);
   caixa = fundo.querySelector('.nf');
-  fundo.addEventListener('click', e => { if (e.target === fundo || e.target.closest('.nf-fechar')) fechar(); });
+  // só fecha pelo fundo se o clique também começou nele (arrastar para fora, ao selecionar texto, não fecha)
+  let desceu = null;
+  fundo.addEventListener('pointerdown', e => { desceu = e.target; });
+  fundo.addEventListener('click', e => {
+    if (e.target.closest('.nf-fechar') || e.target.closest('.nf-voltar')) return fechar();
+    if (e.target === fundo && desceu === fundo) fechar();
+  });
   document.addEventListener('keydown', e => {
     if (!fundo.classList.contains('on') || fundo.classList.contains('saindo')) return;
     if (e.key === 'Escape') fechar();
@@ -224,39 +232,57 @@ function render(tipo, trocando) {
   caixa.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => { if (b.dataset.aba === atual) return; render(b.dataset.aba, true); caixa.querySelector('[data-aba="' + b.dataset.aba + '"]').focus(); });
   const form = caixa.querySelector('form');
   form.addEventListener('submit', enviar);
-  // ao marcar uma atividade, o aviso de grupo obrigatório some
-  form.querySelectorAll('[data-grupo-obrigatorio]').forEach(g => g.addEventListener('change', () => g.removeAttribute('aria-invalid')));
+  form.querySelectorAll('[data-tel]').forEach(i => i.addEventListener('input', e => mascara(i, e.inputType !== 'insertText')));
+  form.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid')) limpaErro(form); });
+}
+
+/* ---------- telefone: só dígitos do DDD + número; o +55 colado é descartado ---------- */
+// o 55 só é tratado como país se vier com "+" ou de uma vez (colar, autopreencher); digitado pode ser o DDD 55 (RS)
+function digitosTel(v, colado) {
+  let d = v.replace(/\D/g, '');
+  if ((colado || /^\s*\+/.test(v)) && (d.length === 12 || d.length === 13) && d.startsWith('55')) d = d.slice(2);
+  return d.slice(0, 11);
+}
+function mascara(i, colado) {
+  const d = digitosTel(i.value, colado);
+  i.value = d.length < 3 ? d.replace(/^(\d{1,2})/, '($1') :
+    d.length < 7 ? d.replace(/^(\d{2})(\d+)/, '($1) $2') :
+    d.length < 11 ? d.replace(/^(\d{2})(\d{4})(\d+)/, '($1) $2-$3') : d.replace(/^(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+}
+
+/* ---------- erro junto do campo ---------- */
+function limpaErro(f) {
+  f.querySelectorAll('[aria-invalid]').forEach(i => { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); });
+  f.querySelectorAll('.nf-err').forEach(x => x.remove());
+}
+function marcaErro(alvo, texto) {
+  const grupo = alvo.tagName === 'FIELDSET';
+  const p = document.createElement('span'); p.className = 'nf-err'; p.id = 'nfErr'; p.textContent = texto;
+  (grupo ? alvo : alvo.closest('label') || alvo.parentNode).appendChild(p);
+  (grupo ? [alvo, ...alvo.querySelectorAll('input')] : [alvo]).forEach(i => { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', 'nfErr'); });
+  (grupo ? alvo.querySelector('input') : alvo).focus();
 }
 
 async function enviar(e) {
   e.preventDefault();
   const f = e.currentTarget, msg = f.querySelector('.nf-msg'), bt = f.querySelector('.nf-enviar');
   msg.className = 'nf-msg'; msg.textContent = '';
-  let ruim = null;
-  f.querySelectorAll('input,select,textarea').forEach(i => {
-    i.removeAttribute('aria-invalid');
-    if (i.name === '_honey') return;
-    // (a cidade fica desativada enquanto a lista carrega; desativado passaria na validação sem valor)
-    if ((!i.checkValidity() || (i.disabled && i.required)) && !ruim) ruim = i;
-  });
-  if (ruim) {
-    ruim.setAttribute('aria-invalid', 'true');
-    msg.className = 'nf-msg erro';
-    msg.textContent = ruim.type === 'email' ? 'Confira o e-mail, por exemplo nome@email.com.' :
-      ruim.type === 'tel' ? 'Confira o WhatsApp com DDD, por exemplo (79) 9 0000-0000.' :
-      ruim.name === 'Cidade' ? 'Escolha o estado e a cidade.' :
-      ruim.tagName === 'SELECT' ? 'Escolha uma opção para continuar.' : 'Preencha este campo para continuar.';
-    ruim.focus(); return;
-  }
-  // grupos de múltipla escolha obrigatórios (pelo menos uma marcada)
-  for (const g of f.querySelectorAll('[data-grupo-obrigatorio]')) {
-    g.removeAttribute('aria-invalid');
-    if (!g.querySelector('input:checked')) {
-      g.setAttribute('aria-invalid', 'true');
-      msg.className = 'nf-msg erro'; msg.textContent = g.dataset.grupoObrigatorio;
-      g.querySelector('input').focus(); return;
+  limpaErro(f);
+  let ruim = null, texto = 'Preencha este campo para continuar.';
+  for (const i of f.querySelectorAll('input,select,textarea')) {
+    if (i.name === '_honey') continue;
+    if (i.dataset.tel !== undefined && i.value && digitosTel(i.value).length < 10) { ruim = i; texto = 'Confira o WhatsApp com DDD, por exemplo (79) 99999-9999.'; break; }
+    if (!i.checkValidity()) {
+      ruim = i;
+      texto = i.type === 'email' && i.value ? 'Confira o e-mail, por exemplo nome@email.com.' : i.tagName === 'SELECT' ? 'Escolha uma opção para continuar.' : texto;
+      break;
     }
   }
+  // grupos de múltipla escolha obrigatórios (pelo menos uma marcada)
+  if (!ruim) for (const g of f.querySelectorAll('[data-grupo-obrigatorio]')) {
+    if (!g.querySelector('input:checked')) { ruim = g; texto = g.dataset.grupoObrigatorio; break; }
+  }
+  if (ruim) { marcaErro(ruim, texto); return; }
   const fd = new FormData(f);
   if (fd.get('_honey')) return;
   fd.delete('_honey');
@@ -274,8 +300,8 @@ async function enviar(e) {
     const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(dados) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || 'falha');
-    caixa.querySelector('.nf-corpo').innerHTML = `<div class="nf-feito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><h2 id="nfTit" tabindex="-1">${FORMS[atual].ok}</h2><p class="nf-sub">${FORMS[atual].okSub}</p></div>`;
-    caixa.querySelector('.nf-fechar').focus();
+    caixa.querySelector('.nf-corpo').innerHTML = `<div class="nf-feito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><h2 id="nfTit" tabindex="-1">${FORMS[atual].ok}</h2><p class="nf-sub">${FORMS[atual].okSub}</p><button type="button" class="nf-enviar nf-voltar">Voltar ao site</button></div>`;
+    caixa.querySelector('.nf-feito h2').focus();
   } catch {
     bt.disabled = false; bt.textContent = FORMS[atual].botao;
     msg.className = 'nf-msg erro';
@@ -310,9 +336,11 @@ function fechar() {
   fundo.classList.add('saindo');
   document.dispatchEvent(new CustomEvent('nuy:modal', { detail: false }));
   clearTimeout(fundo._t);
-  fundo._t = setTimeout(() => fundo.classList.remove('on', 'saindo'), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320);
+  // devolve o foco ao botão que abriu (de novo ao fim da saída, caso o primeiro não pegue enquanto a janela ainda cobre a página)
+  const devolveFoco = () => { if (voltar && document.activeElement !== voltar) voltar.focus?.({ preventScroll: true }); };
+  fundo._t = setTimeout(() => { fundo.classList.remove('on', 'saindo'); devolveFoco(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320);
   document.documentElement.style.overflow = '';
-  voltar?.focus?.();
+  devolveFoco();
 }
 
 document.addEventListener('click', e => {
