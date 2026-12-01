@@ -201,7 +201,7 @@ function montar() {
 }
 
 function render(tipo, trocando) {
-  const antes = atual; atual = tipo;
+  atual = tipo;
   const F = FORMS[tipo];
   caixa.querySelector('.nf-corpo').innerHTML = `
     <h2 id="nfTit">${F.titulo}</h2>
@@ -276,7 +276,7 @@ async function enviar(e) {
     if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || 'falha');
     caixa.querySelector('.nf-corpo').innerHTML = `<div class="nf-feito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><h2 id="nfTit" tabindex="-1">${FORMS[atual].ok}</h2><p class="nf-sub">${FORMS[atual].okSub}</p></div>`;
     caixa.querySelector('.nf-fechar').focus();
-  } catch (err) {
+  } catch {
     bt.disabled = false; bt.textContent = FORMS[atual].botao;
     msg.className = 'nf-msg erro';
     msg.textContent = `Não foi possível enviar agora. Tente de novo ou escreva para ${DESTINO}.`;
@@ -303,7 +303,7 @@ function abrir(tipo, origem) {
   document.dispatchEvent(new CustomEvent('nuy:modal', { detail: true }));   // a página pausa vídeos e fibras de fundo
   document.documentElement.style.overflow = 'hidden';
   if (matchMedia('(max-width: 520px), (pointer: coarse)').matches) caixa.focus({ preventScroll: true });
-  else setTimeout(() => { const i = caixa.querySelector('input:not(.nf-hp),select'); i && i.focus(); }, 60);
+  else setTimeout(() => { caixa.querySelector('input:not(.nf-hp),select')?.focus(); }, 60);
 }
 function fechar() {
   if (!fundo.classList.contains('on') || fundo.classList.contains('saindo')) return;
@@ -312,7 +312,7 @@ function fechar() {
   clearTimeout(fundo._t);
   fundo._t = setTimeout(() => fundo.classList.remove('on', 'saindo'), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320);
   document.documentElement.style.overflow = '';
-  voltar && voltar.focus && voltar.focus();
+  voltar?.focus?.();
 }
 
 document.addEventListener('click', e => {

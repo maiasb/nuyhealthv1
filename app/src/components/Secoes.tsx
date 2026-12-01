@@ -5,7 +5,7 @@ import { REDES, videoEsporte } from '../lib/ambiente';
 
 const ICONES_REDES: Array<[keyof typeof REDES, string, ReactNode]> = [
   ['instagram', 'Instagram', <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></>],
-  ['facebook', 'Facebook', <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V9a1 1 0 0 1 1-1z" />],
+  ['facebook', 'Facebook', <><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V9a1 1 0 0 1 1-1z" /></>],
   ['linkedin', 'LinkedIn', <><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10v6M8 7.5v.01M12 16v-3.5a2 2 0 0 1 4 0V16M12 10v6" /></>],
 ];
 /* Ícones brancos das redes; sem endereço, ficam visíveis mas sem link */
