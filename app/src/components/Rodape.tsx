@@ -16,7 +16,7 @@ function Contato() {
   return (
     <div>
       <p className="font-bold">Fale com a NUY Health</p>
-      <p className="texto mt-2 text-[.95rem]">Itabaiana/SE</p>
+      <p className="texto mt-2 text-[.95rem]">Itabaiana/SE · Atendimento em horário comercial</p>
       <ul className="m-0 mt-3 grid list-none gap-1 p-0">
         <li><a className="inline-block py-[.5rem] font-bold text-branco no-underline hover:text-laranja" href="tel:+5579991146836">(79) 99114-6836</a></li>
         <li><a className="inline-block py-[.5rem] font-bold text-branco no-underline hover:text-laranja" href="https://wa.me/5579991146836" target="_blank" rel="noopener">WhatsApp<span className="sr-only"> (abre em nova aba)</span></a></li>
@@ -53,7 +53,7 @@ export default function Rodape() {
         </nav>
       </div>
       {/* Fiel à versão estática: lá a regra que daria espaço ao botão "voltar ao topo" (padding-right) está quebrada e não vale */}
-      <div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-[rgba(255,255,255,.08)] pt-6 text-[.8rem] text-cinza"><span>© 2026 NUY Health · Itabaiana/SE</span><span>Versão de apresentação</span></div>
+      <div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-[rgba(255,255,255,.08)] pt-6 text-[.8rem] text-cinza"><span>© 2026 NUY Health · Itabaiana/SE</span><span>Imagens ilustrativas, geradas por inteligência artificial.</span></div>
     </footer>
   );
 }

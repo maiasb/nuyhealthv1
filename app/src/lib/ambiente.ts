@@ -18,5 +18,10 @@ export const MOV = { entra: 'power4.out', sai: 'power2.in', troca: 'power3.inOut
 export const LINKS_APP = { ios: '#', android: '#' } as const;
 export const LOGIN_URL = '#';
 
-// Redes sociais da NUY Health (o cliente vai enviar). Enquanto estiverem vazias, o ícone aparece sem link.
-export const REDES = { instagram: '', facebook: '', tiktok: '', youtube: '' };
+// Redes sociais da NUY Health (e-mail do Mário, 03/12/2026). Endereço vazio: o ícone aparece sem link.
+export const REDES = {
+  instagram: 'https://www.instagram.com/somosnuy/',
+  facebook: 'https://www.facebook.com/profile.php?id=61596758797144',
+  tiktok: 'https://www.tiktok.com/@nuyhealth',
+  youtube: 'https://www.youtube.com/@somosnuy',
+};

@@ -3,15 +3,19 @@
 ## Em andamento
 
 ## Pendente
+- Respostas do cliente (e-mail de 04/12/2026), prazo pedido: domingo 06/12/2026.
+  - Domínio: "vamos usar o .com". `nuyhealth.com` e `nuyhealth.com.br` estão na Hostinger (DNS estacionado, A 2.57.91.91, conferido em 05/12/2026); só o .com.br tem MX (e-mail Hostinger, não mexer). Falta: confirmar nuyhealth.com, escolher a hospedagem (GitHub Pages agora ou Vercel após regularizar), pedir ao diretor os registros DNS ou acesso delegado; depois canonical, og:url, sitemap e noindex→index.
+  - Logo: o cliente tem as marcas em SVG — receber os arquivos e trocar a reconstrução (`img/logo-*.webp`, favicon).
+  - Perfil da Empresa no Google criado como "Nuy Health"; falta completar (horário comercial, telefone igual ao site, área atendida, site). Tarefa do cliente/Mário.
+  - Aguardando cliente: encarregado de dados (jurídico), fornecedores do app (pagamento, mensagens, videochamada em teste; nomes quando contratados), preços/datas/links das lojas (sócios), destino das páginas antigas (cliente diz estar "privada"; confirmar a que se refere).
 - Revisão (opcionais): cursor pula para o fim ao editar no meio do telefone; "+55" digitado à mão é cortado pela máscara; reverificar em aparelho real/Safari o foco ao fechar o modal.
 - Revisão (opcional): link `#videos` em `app/src/lib/movimento.ts` não move o foco nem atualiza o hash e ignora Ctrl/Cmd+clique.
 
-- UX-02/QA-05: cabeçalho sem CTA; celular sem menu; menu desktop sem Parceiros e Dúvidas.
 - UX-01: primeira tela não diz o que é a NUY (h1 só logo); duas assinaturas concorrentes.
 - UX-03: CTAs da abertura somem cedo — ~3 telas sem CTA.
 - QA-06: `site/versao-2.html` e `versao-anterior.html` publicadas com vídeos em 404 — despublicar ou corrigir.
 - Retirar o aviso "Versão preliminar, em revisão" das páginas legais após a revisão do advogado. Validar com advogado: exceção de guarda por obrigação legal e eliminação de dados de menor (Política §11, comentário no HTML).
-- Política §2 reflete o formulário atual; se `nuy-contato.js` mudar (campos, cidade, FormSubmit), reajustar a política no mesmo trabalho.
+- Política §2 e §6 refletem o formulário atual (cidade/UF do IBGE com padrão Itabaiana/SE); se `nuy-contato.js` mudar (campos, cidade, FormSubmit), reajustar a política no mesmo trabalho.
 - Antes de divulgar (v1 e v2): envio de teste combinado com o cliente. O primeiro envio manda um e-mail de ativação do FormSubmit para `comercial@nuyhealth.com.br`; alguém precisa clicar no link para liberar o recebimento. Validar sucesso/erro.
 - Demais achados (médios/baixos): `docs/ux/2026-11-30-auditoria-ux.md` e `docs/qa/2026-11-30-exploratorio.md`.
 
@@ -29,6 +33,10 @@
 - Pedido do Igor (WhatsApp, 2026-11-30): renomear `nuyhealth.vercel.app` → `nuyhealthv1` e `nuy4.vercel.app` → `nuyhealthv2` (configuração na Vercel, não no código).
 
 ## Feito
+
+- 2026-12-05: redes sociais ligadas (e-mail do Mário, 03/12/2026): Instagram/YouTube @somosnuy, TikTok @nuyhealth, Facebook; ícones da seção Parceiros com link e `sameAs` no JSON-LD.
+
+- 2026-12-05: ajustes pelas respostas do cliente (e-mail de 04/12/2026): v1 como versão principal; cabeçalho com "Quero praticar", Parceiros, Modalidades e Dúvidas no menu e menu em tela cheia no celular, trazidos da v2 (UX-02/QA-05); formulário com estado e cidade (lista do IBGE) já em Itabaiana/SE; "Atendimento em horário comercial" no rodapé; aviso "Imagens ilustrativas, geradas por inteligência artificial." no rodapé (troca "Versão de apresentação"); Política §2/§6 com o IBGE; datas das páginas legais em 05/12/2026; formulário de parceiro mantém os 7 obrigatórios (decisão do cliente).
 
 - 2026-12-01: aviso das páginas legais trocado de "Modelo para revisão jurídica" para "Versão preliminar, em revisão. Pode ser atualizada antes do lançamento." Retirar após a revisão do advogado ou na publicação definitiva.
 

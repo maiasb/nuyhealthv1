@@ -79,8 +79,7 @@ const css = `
 .nf .nf-priv a{color:#F4F7F5;font-weight:700}
 .nf .nf-dica{font-size:12.5px;font-weight:500;color:#8D9692}
 .nf .nf-local{display:grid;gap:5px;font-size:14px;font-weight:600;color:#DDE3E0;align-content:start}
-.nf .nf-local-valor{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:8px 12px;border-radius:calc(var(--nf-raio,18px) - 8px);border:1px dashed rgba(255,255,255,.22);background:rgba(255,255,255,.03);color:#F4F7F5;font-size:16px;font-weight:700}
-.nf .nf-local-valor svg{width:16px;height:16px;flex:none;color:${COR}}
+.nf .nf-local-campos{display:grid;grid-template-columns:84px 1fr;gap:8px}
 /* Sem barra de rolagem: no computador o modal é largo e compacto para caber na tela;
    em telas baixas (celular) ele ainda rola com o dedo/roda, só que sem a barra aparente */
 .nf{width:min(780px,100%);padding:26px 30px 20px;scrollbar-width:none;-ms-overflow-style:none}
@@ -105,16 +104,43 @@ const ast = '<span class="nf-ast" aria-hidden="true">*</span>';
 const opc = ' <span class="nf-opc">(opcional)</span>';
 const chips = (nome, tipo, itens) => `<div class="nf-chips">${itens.map(x => `<label class="nf-chip"><input type="${tipo}" name="${nome}" value="${x}"> ${x}</label>`).join('')}</div>`;
 
-// Cidade e estado fixos: o lançamento é em Itabaiana/SE. Aparece como informação (não é campo para preencher)
-// e vai no envio pelos campos ocultos, para o registro continuar com cidade e estado.
-const CIDADE = 'Itabaiana', ESTADO = 'SE';
+// Cidade e estado: a pessoa escolhe (lista do IBGE), já começando em Itabaiana/SE, cidade do lançamento.
+// Se o IBGE falhar, a cidade vira campo de texto, já preenchido quando o estado é SE.
+const UF_PADRAO = 'SE', CIDADE_PADRAO = 'Itabaiana';
+const UFS = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
+const IBGE = uf => `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios?orderBy=nome`;
 const local = `
-      <div class="nf-local">
-        <span>Cidade e estado</span>
-        <p class="nf-local-valor"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 14.5s4.5-4.2 4.5-8a4.5 4.5 0 0 0-9 0c0 3.8 4.5 8 4.5 8z"/><circle cx="8" cy="6.5" r="1.6"/></svg>${CIDADE}/${ESTADO} <span class="nf-dica">· cidade do lançamento</span></p>
-        <input type="hidden" name="Cidade" value="${CIDADE}">
-        <input type="hidden" name="Estado" value="${ESTADO}">
+      <div class="nf-local" role="group" aria-labelledby="nfLocRot">
+        <span id="nfLocRot">Cidade e estado${ast}</span>
+        <div class="nf-local-campos">
+          <select name="Estado" aria-label="Estado" required>${UFS.map(u => `<option${u === UF_PADRAO ? ' selected' : ''}>${u}</option>`).join('')}</select>
+          <span class="nf-cid"><select name="Cidade" aria-label="Cidade" required><option selected>${CIDADE_PADRAO}</option></select></span>
+        </div>
       </div>`;
+const cidades = {};
+async function carregaCidades(uf, form) {
+  const lugar = form.querySelector('.nf-cid');
+  if (!lugar) return;
+  const pref = uf === UF_PADRAO ? CIDADE_PADRAO : '';
+  const sel = () => lugar.querySelector('select');
+  if (!sel()) lugar.innerHTML = '<select name="Cidade" aria-label="Cidade" required></select>';
+  // no estado padrão Itabaiana já fica escolhida enquanto a lista carrega; nos outros, espera a lista
+  sel().disabled = !pref;
+  sel().innerHTML = pref ? `<option selected>${pref}</option>` : '<option value="">Carregando…</option>';
+  try {
+    if (!cidades[uf]) {
+      const r = await fetch(IBGE(uf));
+      if (!r.ok) throw new Error('ibge');
+      cidades[uf] = (await r.json()).map(m => m.nome);
+    }
+    if (form.querySelector('[name="Estado"]').value !== uf || !sel()) return; // trocou de estado no meio
+    sel().innerHTML = '<option value="">Escolha a cidade</option>' + cidades[uf].map(n => `<option${n === pref ? ' selected' : ''}>${n}</option>`).join('');
+    sel().disabled = false;
+  } catch {
+    if (form.querySelector('[name="Estado"]').value !== uf) return;
+    lugar.innerHTML = `<input name="Cidade" aria-label="Cidade" autocomplete="address-level2" placeholder="Sua cidade" value="${pref}" required>`;
+  }
+}
 const zap = `<label><span>WhatsApp com DDD${ast}</span><input name="WhatsApp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(79) 99999-9999" required data-tel></label>`;
 const novidades = `<label class="nf-ok"><input type="checkbox" name="Receber novidades pelo WhatsApp" value="Sim"> <span>Quero receber novidades e oportunidades da NUY pelo WhatsApp.</span></label>`;
 
@@ -234,6 +260,9 @@ function render(tipo, trocando) {
   form.addEventListener('submit', enviar);
   form.querySelectorAll('[data-tel]').forEach(i => i.addEventListener('input', e => mascara(i, e.inputType !== 'insertText')));
   form.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid')) limpaErro(form); });
+  form.addEventListener('change', e => { if (e.target.getAttribute('aria-invalid')) limpaErro(form); });
+  form.querySelector('[name="Estado"]').addEventListener('change', e => carregaCidades(e.target.value, form));
+  carregaCidades(UF_PADRAO, form);
 }
 
 /* ---------- telefone: só dígitos do DDD + número; o +55 colado é descartado ---------- */
@@ -271,6 +300,7 @@ async function enviar(e) {
   let ruim = null, texto = 'Preencha este campo para continuar.';
   for (const i of f.querySelectorAll('input,select,textarea')) {
     if (i.name === '_honey') continue;
+    if (i.name === 'Cidade' && i.disabled) { ruim = i; texto = 'Aguarde carregar as cidades e escolha a sua.'; break; }
     if (i.dataset.tel !== undefined && i.value && digitosTel(i.value).length < 10) { ruim = i; texto = 'Confira o WhatsApp com DDD, por exemplo (79) 99999-9999.'; break; }
     if (!i.checkValidity()) {
       ruim = i;
@@ -337,7 +367,9 @@ function fechar() {
   document.dispatchEvent(new CustomEvent('nuy:modal', { detail: false }));
   clearTimeout(fundo._t);
   // devolve o foco ao botão que abriu (de novo ao fim da saída, caso o primeiro não pegue enquanto a janela ainda cobre a página)
-  const devolveFoco = () => { if (voltar && document.activeElement !== voltar) voltar.focus?.({ preventScroll: true }); };
+  // se o botão de origem sumiu (cadastro aberto pelo menu do celular, que fecha), o foco volta ao botão Menu
+  const alvo = voltar && voltar.isConnected && voltar.offsetParent === null ? document.querySelector('[aria-controls="menu-folha"]') || voltar : voltar;
+  const devolveFoco = () => { if (alvo && document.activeElement !== alvo) alvo.focus?.({ preventScroll: true }); };
   fundo._t = setTimeout(() => { fundo.classList.remove('on', 'saindo'); devolveFoco(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320);
   document.documentElement.style.overflow = '';
   devolveFoco();
