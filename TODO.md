@@ -30,7 +30,7 @@
 
 ## Feito
 
-- 2026-12-07: SEO da home: pré-renderização no build (plugin `nuy-pre-renderizar` em `vite.config.ts` + `src/entry-server.tsx`, `hydrateRoot` em `main.tsx`; código que lia o navegador passou para efeitos/`useHidratado`); H1 visível "Parceiros de treino, quadras e eventos em Itabaiana/SE, num só app" (logo fora do h1, com alt); title "App de esportes e treino em Itabaiana/SE | NUY Health" e nova description; removidas `versao-2.html`, `versao-anterior.html` e os scripts que só elas usavam (QA-06). Conferido no preview: sem erro de hidratação no console, vídeos e modal ok, 360px e 390px sem corte.
+- 2026-12-07: SEO da home: pré-renderização no build (plugin `nuy-pre-renderizar` em `vite.config.ts` + `src/entry-server.tsx`, `hydrateRoot` em `main.tsx`; código que lia o navegador passou para efeitos/`useHidratado`); H1 visível "Parceiros de treino, quadras e eventos em Itabaiana/SE, num só app" (logo fora do h1, com alt); title "App de esportes e treino em Itabaiana/SE | NUY Health" (trocado no mesmo dia, a pedido do Caio, por "NUY - Treine junto. Evolua conectado.") e nova description; removidas `versao-2.html`, `versao-anterior.html` e os scripts que só elas usavam (QA-06). Conferido no preview: sem erro de hidratação no console, vídeos e modal ok, 360px e 390px sem corte.
 
 - 2026-12-07: removido na Hostinger o redirecionamento 301 nuyhealth.com.br → "https://fredgentil@gmail.com" (mandava ao Gmail quem ainda tinha o IP antigo em cache). Zona conferida depois: A do GitHub, sem AAAA, MX e www intactos.
 
