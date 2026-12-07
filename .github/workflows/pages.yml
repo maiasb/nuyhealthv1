@@ -1,5 +1,5 @@
 # Publica app/ no GitHub Pages a cada push na main.
-# O site fica em https://<dono>.github.io/<repositório>/, por isso o build usa --base=/<repositório>/.
+# O site fica no domínio próprio https://nuyhealth.com.br/ (raiz), por isso o build usa --base=/.
 name: GitHub Pages
 
 on:
@@ -30,7 +30,7 @@ jobs:
           cache: npm
           cache-dependency-path: app/package-lock.json
       - run: npm ci
-      - run: npm run build -- --base=/${{ github.event.repository.name }}/
+      - run: npm run build -- --base=/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app/dist

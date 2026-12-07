@@ -4,8 +4,7 @@
 
 ## Pendente
 - Respostas do cliente (e-mail de 04/12/2026), prazo pedido: domingo 06/12/2026.
-  - Domínio definido (07/12/2026): **nuyhealth.com.br** (Hostinger; o mesmo domínio tem o e-mail: não tocar em MX, SPF, DKIM, DMARC). Aguardando o diretor aplicar o DNS: apagar A @ 2.57.91.91 e CNAME www→nuyhealth.com.br; criar A @ 185.199.108.153/109/110/111 e CNAME www→maiasb.github.io; TXT `_github-pages-challenge-maiasb` (gerado em GitHub Settings → Pages → Add a domain).
-  - Virada (só depois do `dig` mostrar os IPs do GitHub), num mesmo trabalho: workflow `pages.yml` com `--base=/`; `noindex` → `index,follow,max-image-preview:large` em `app/index.html`; domínio no Pages (`gh api -X PUT repos/maiasb/nuyhealthv1/pages -f cname=nuyhealth.com.br`) e HTTPS obrigatório; conferir com curl; Search Console + envio do sitemap. A partir daí odevmaia.com.br/nuyhealthv1/ redireciona para o domínio.
+  - Virada (DNS já aponta para o GitHub e o domínio está verificado), num mesmo trabalho: workflow `pages.yml` com `--base=/`; `noindex` → `index,follow,max-image-preview:large` em `app/index.html`; domínio no Pages (`gh api -X PUT repos/maiasb/nuyhealthv1/pages -f cname=nuyhealth.com.br`) e HTTPS obrigatório; conferir com curl; Search Console + envio do sitemap. A partir daí odevmaia.com.br/nuyhealthv1/ redireciona para o domínio.
   - Logo: o cliente tem as marcas em SVG — receber os arquivos e trocar a reconstrução (`img/logo-*.webp`, favicon).
   - Perfil da Empresa no Google criado como "Nuy Health"; falta completar (horário comercial, telefone igual ao site, área atendida, site). Tarefa do cliente/Mário.
   - Aguardando cliente: encarregado de dados (jurídico), fornecedores do app (pagamento, mensagens, videochamada em teste; nomes quando contratados), preços/datas/links das lojas (sócios), destino das páginas antigas (cliente diz estar "privada"; confirmar a que se refere).
@@ -33,6 +32,8 @@
 - Pedido do Igor (WhatsApp, 2026-11-30): renomear `nuyhealth.vercel.app` → `nuyhealthv1` e `nuy4.vercel.app` → `nuyhealthv2` (configuração na Vercel, não no código).
 
 ## Feito
+
+- 2026-12-07: DNS de nuyhealth.com.br na Hostinger: removidos A @ 2.57.91.91, AAAA @ 2a02:4780:84::32 e CNAME www→nuyhealth.com.br; criados A @ 185.199.108–111.153, CNAME www→maiasb.github.io e TXT `_github-pages-challenge-maiasb`. E-mail (MX, SPF, DKIM, DMARC) e Resend intactos. Domínio verificado em GitHub Settings → Pages. Conferido no autoritativo e no 8.8.8.8.
 
 - 2026-12-07: preparação para nuyhealth.com.br: canonical, og:url, og:image/twitter:image (`img/og-nuy-health.jpg`, 1200x630, pôster + logo da v1; a imagem da v2 parecia foto real de outra cidade), `url`/`logo` no JSON-LD, `sitemap.xml` e linha `Sitemap:` no robots.txt. `noindex` mantido até a virada.
 
