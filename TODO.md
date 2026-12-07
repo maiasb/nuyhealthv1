@@ -5,6 +5,7 @@
 ## Pendente
 - Fora do escopo por enquanto (decisão de 2026-12-07): Vercel e repositório do Igor. Itens retomados só quando o Caio pedir.
 - Respostas do cliente (e-mail de 04/12/2026), prazo pedido: domingo 06/12/2026.
+  - SEO, medir depois da publicação (dev-performance-seo): LCP antes/depois da pré-renderização; os selos App Store/Google Play do rodapé agora saem com `<link rel="preload">` (React 19 no renderToString) — avaliar `loading="lazy"` neles. Opcional (dev-tests): e2e que abre o build e falha com erro de hidratação no console.
   - Search Console: cadastrar nuyhealth.com.br e enviar https://nuyhealth.com.br/sitemap.xml (precisa do login Google).
   - Logo: o cliente tem as marcas em SVG — receber os arquivos e trocar a reconstrução (`img/logo-*.webp`, favicon).
   - Perfil da Empresa no Google criado como "Nuy Health"; falta completar (horário comercial, telefone igual ao site, área atendida, site). Tarefa do cliente/Mário.
@@ -12,9 +13,8 @@
 - Revisão (opcionais): cursor pula para o fim ao editar no meio do telefone; "+55" digitado à mão é cortado pela máscara; reverificar em aparelho real/Safari o foco ao fechar o modal.
 - Revisão (opcional): link `#videos` em `app/src/lib/movimento.ts` não move o foco nem atualiza o hash e ignora Ctrl/Cmd+clique.
 
-- UX-01: primeira tela não diz o que é a NUY (h1 só logo); duas assinaturas concorrentes.
+- UX-01 (parcial): H1 visível no hero desde 2026-12-07; falta o cliente escolher a assinatura principal ("Conexões para viver melhor" × "Treine junto. Evolua conectado."). dev-uiux aprovar tamanho/espaçamento do H1 entre logo e slogan.
 - UX-03: CTAs da abertura somem cedo — ~3 telas sem CTA.
-- QA-06: `site/versao-2.html` e `versao-anterior.html` publicadas com vídeos em 404 — despublicar ou corrigir.
 - Retirar o aviso "Versão preliminar, em revisão" das páginas legais após a revisão do advogado. Validar com advogado: exceção de guarda por obrigação legal e eliminação de dados de menor (Política §11, comentário no HTML).
 - Política §2 e §6 refletem o formulário atual (cidade/UF do IBGE com padrão Itabaiana/SE); se `nuy-contato.js` mudar (campos, cidade, FormSubmit), reajustar a política no mesmo trabalho.
 - Antes de divulgar (v1 e v2): envio de teste combinado com o cliente. O primeiro envio manda um e-mail de ativação do FormSubmit para `comercial@nuyhealth.com.br`; alguém precisa clicar no link para liberar o recebimento. Validar sucesso/erro.
@@ -22,13 +22,15 @@
 
 - Encarregado de dados (validar com advogado/lgpd-specialist): seção removida da política em 2026-11-30 e contato dos direitos do titular trocado por comercial@nuyhealth.com.br. Decidir se a ORBE (ME) está dispensada pela Resolução CD/ANPD nº 2/2022 — a dispensa não vale para tratamento de alto risco (dados de saúde do app). Se não estiver, indicar o encarregado e recolocar a seção com nome e e-mail.
 - FormSubmit (provisório): adotado nos formulários e citado na política (seções 2 e 7). O site do fornecedor (operado sob a marca Devro LABS) não informa país, servidores nem retenção dos envios. Reavaliar por alternativa com garantias claras (ex.: endpoint próprio enviando por e-mail transacional) quando houver backend ou antes do lançamento.
-- Lista de fornecedores na política (seção 7): hoje só FormSubmit. Completar com a validação jurídica: hospedagem (GitHub Pages, EUA), e-mail do domínio (Hostinger), Google Fonts nas páginas antigas versao-2/versao-anterior (só v1) e os fornecedores do app (pagamento, IA, videochamada, mensagens, análise) quando forem contratados. Incluir também que o FormSubmit recebe o IP e dados técnicos de quem envia (observação do dev-reviewer, 2026-12-01).
+- Lista de fornecedores na política (seção 7): hoje só FormSubmit. Completar com a validação jurídica: hospedagem (GitHub Pages, EUA), e-mail do domínio (Hostinger) e os fornecedores do app (pagamento, IA, videochamada, mensagens, análise) quando forem contratados. Incluir também que o FormSubmit recebe o IP e dados técnicos de quem envia (observação do dev-reviewer, 2026-12-01).
 
 - Revisão jurídica de `app/termos-de-uso.html` e `app/politica-de-privacidade.html`; depois trocar `noindex,nofollow` por `index,follow` nelas.
 - Performance: `favicon-512.png` (200 KB) e `logo-hero.webp` (103 KB) já estão bem comprimidos (reencode ganhou <5%); só reduzir com outra arte. Medir Lighthouse mobile (mediana de 3) e CrUX ~28 dias após publicar.
 
 
 ## Feito
+
+- 2026-12-07: SEO da home: pré-renderização no build (plugin `nuy-pre-renderizar` em `vite.config.ts` + `src/entry-server.tsx`, `hydrateRoot` em `main.tsx`; código que lia o navegador passou para efeitos/`useHidratado`); H1 visível "Parceiros de treino, quadras e eventos em Itabaiana/SE, num só app" (logo fora do h1, com alt); title "App de esportes e treino em Itabaiana/SE | NUY Health" e nova description; removidas `versao-2.html`, `versao-anterior.html` e os scripts que só elas usavam (QA-06). Conferido no preview: sem erro de hidratação no console, vídeos e modal ok, 360px e 390px sem corte.
 
 - 2026-12-07: removido na Hostinger o redirecionamento 301 nuyhealth.com.br → "https://fredgentil@gmail.com" (mandava ao Gmail quem ainda tinha o IP antigo em cache). Zona conferida depois: A do GitHub, sem AAAA, MX e www intactos.
 

@@ -32,10 +32,15 @@ export function Palavras({ texto }: { texto: string }) {
   return <><span className="sr-only">{texto}</span><span aria-hidden="true">{texto.split(' ').map((p, k) => <span key={k} className="palavra">{p}{' '}</span>)}</span></>;
 }
 
-/* Vídeo de fundo: só toca quando está na tela (muted, playsinline, loop; baixa com uma tela de antecedência) */
-export function VideoFundo({ deriva, style, ...props }: VideoHTMLAttributes<HTMLVideoElement> & { deriva?: string; 'data-zoom'?: boolean; 'data-paralaxe'?: boolean; 'data-hist-img'?: boolean }) {
+/* Vídeo de fundo: só toca quando está na tela (muted, playsinline, loop; baixa com uma tela de antecedência).
+   O src depende do aparelho (celular ou não): entra no efeito, fora do HTML pré-renderizado, para não divergir na hidratação. */
+export function VideoFundo({ deriva, style, src, ...props }: VideoHTMLAttributes<HTMLVideoElement> & { deriva?: string; 'data-zoom'?: boolean; 'data-paralaxe'?: boolean; 'data-hist-img'?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
-  useLayoutEffect(() => registrarFundo(ref.current as Video), []);
+  useLayoutEffect(() => {
+    const v = ref.current as Video;
+    if (src && v.getAttribute('src') !== src) v.setAttribute('src', src);
+    return registrarFundo(v);
+  }, [src]);
   const estilo = deriva ? { ...style, '--deriva': deriva } as CSSProperties : style;
   return <video ref={ref} muted loop playsInline preload="none" disablePictureInPicture data-fundo-video data-deriva={deriva} style={estilo} {...props} />;
 }

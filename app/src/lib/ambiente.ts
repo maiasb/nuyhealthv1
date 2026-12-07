@@ -1,13 +1,17 @@
-// Condições do aparelho, lidas uma vez ao abrir a página (como na versão estática)
-export const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const celular = matchMedia('(max-width: 767px)').matches;
+// Condições do aparelho, lidas uma vez ao abrir a página (como na versão estática).
+// Na pré-renderização do build (Node, sem window) valem false; por isso só decidem algo dentro de efeitos,
+// nunca o HTML do primeiro render (senão o HTML do build não bate com o do navegador na hidratação).
+export const noNavegador = typeof window !== 'undefined';
+const consulta = (q: string) => noNavegador && matchMedia(q).matches;
+export const reduz = consulta('(prefers-reduced-motion: reduce)');
+export const celular = consulta('(max-width: 767px)');
 // Vídeos de fundo dos esportes: no celular, a versão de 540p (~1,2 MB) no lugar da de 720p (~5 MB),
 // que demorava demais na rede móvel e parecia não carregar
 export const videoEsporte = (nome: 'ciclismo' | 'corrida' | 'natacao' | 'volei') => `video/esportes/${nome}${celular ? '-cel' : ''}.mp4`;
 // celular e tablet: menos animação presa à rolagem
-export const leve = matchMedia('(max-width: 1023px), (pointer: coarse)').matches;
+export const leve = consulta('(max-width: 1023px), (pointer: coarse)');
 // aparelhos fracos (poucos núcleos, pouca memória ou economia de dados) ficam sem as fibras
-const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+const nav = (noNavegador ? navigator : {}) as Partial<Navigator> & { deviceMemory?: number; connection?: { saveData?: boolean } };
 export const fraco = (nav.hardwareConcurrency || 8) <= 2 || (nav.deviceMemory || 8) <= 2 || !!nav.connection?.saveData;
 
 // Idioma de movimento NUY (o mesmo do site original)

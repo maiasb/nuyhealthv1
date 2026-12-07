@@ -1,7 +1,8 @@
 import { useRef, type ReactNode } from 'react';
 import { useCarrossel } from '../hooks/useCarrossel';
+import { useHidratado } from '../hooks/useHidratado';
 import { Linhas, Palavras, Pontos, Rotulo, Setas, VideoFundo, LinkLogin } from './ui';
-import { REDES, videoEsporte } from '../lib/ambiente';
+import { REDES, noNavegador, videoEsporte } from '../lib/ambiente';
 
 const ICONES_REDES: Array<[keyof typeof REDES, string, ReactNode]> = [
   ['instagram', 'Instagram', <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></>],
@@ -89,12 +90,14 @@ const CARTOES = [
 ];
 
 // no computador (a partir de 1024px) o Explore é uma grade em blocos, não um carrossel (lido ao abrir a página)
-const grade = matchMedia('(min-width: 1024px)').matches;
+const telaGrande = noNavegador && matchMedia('(min-width: 1024px)').matches;
 
 /* 05. Explore: carrossel no celular, grade em blocos no computador */
 export function Explore() {
   const ref = useRef<HTMLElement>(null);
   useCarrossel(ref);
+  // o HTML do build sai como carrossel; no computador os papéis de carrossel saem logo depois da hidratação
+  const grade = useHidratado() && telaGrande;
   return (
     <section ref={ref} className="secao" id="explore" aria-labelledby="explore-titulo" data-cor="#07090A" data-indice="06" data-nome="Explore">
       <div className="flex flex-wrap items-end justify-between gap-6">

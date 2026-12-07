@@ -124,14 +124,14 @@ export function iniciarMovimento(): () => void {
     videosAbertura(0);
     palco.fromTo('.hero [data-hero-item]', { autoAlpha: 1 }, { autoAlpha: 0, duration: .12, ease: MOV.sai, immediateRender: false }, 0);
     if (move) {
-      palco.to('#hero-titulo', { scale: 8, duration: .5, ease: 'power2.in' }, 0)
-        .to('#hero-titulo', { autoAlpha: 0, duration: .12 }, .38)
+      palco.to('[data-hero-zoom]', { scale: 8, duration: .5, ease: 'power2.in' }, 0)
+        .to('[data-hero-zoom]', { autoAlpha: 0, duration: .12 }, .38)
         .fromTo('.hero-midia', { scale: 1 }, { scale: 1.35, duration: .5, ease: 'power1.in' }, 0)
         .to('.hero-midia', { autoAlpha: 0, duration: .2 }, .3)
         .fromTo('[data-rede-fundo]', { autoAlpha: 0, scale: 1.7 }, { autoAlpha: 1, scale: 1, duration: .45, ease: 'power2.out' }, .3)
         .fromTo('[data-rede-frase]', { autoAlpha: 0, scale: .72 }, { autoAlpha: 1, scale: 1, duration: .2, ease: MOV.entra }, .62);
     } else {
-      palco.to('#hero-titulo', { autoAlpha: 0, duration: .15 }, .2)
+      palco.to('[data-hero-zoom]', { autoAlpha: 0, duration: .15 }, .2)
         .to('.hero-midia', { autoAlpha: 0, duration: .15 }, .3)
         .fromTo('[data-rede-fundo]', { autoAlpha: 0 }, { autoAlpha: 1, duration: .15 }, .3)
         .fromTo('[data-rede-frase]', { autoAlpha: 0 }, { autoAlpha: 1, duration: .15 }, .6);
@@ -182,10 +182,12 @@ export function iniciarMovimento(): () => void {
     gsap.fromTo('[data-revela-tabela]', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: MOV.grande,
       scrollTrigger: { trigger: '[data-revela-tabela]', start: 'top 85%', once: true } });
 
-    // Abertura: o logo assenta e os textos sobem; ao rolar, tudo se afasta
+    // Abertura: o logo assenta e os textos sobem; ao rolar, tudo se afasta.
+    // fromTo com o estado final explícito: o CSS (index.css) esconde logo e textos até aqui, para o HTML
+    // pré-renderizado não mostrar o estado final antes da entrada; um from() leria esse opacity 0 como destino.
     gsap.timeline({ defaults: { ease: MOV.entra } })
-      .from('[data-hero-logo]', { opacity: .01, scale: .96, filter: 'blur(8px)', duration: 1.1, clearProps: 'filter' }, .15)
-      .from('[data-hero-item]', { autoAlpha: 0, y: 12, duration: .6, stagger: .11 }, .55);
+      .fromTo('[data-hero-logo]', { opacity: .01, scale: .96, filter: 'blur(8px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.1, clearProps: 'filter' }, .15)
+      .fromTo('[data-hero-item]', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: .6, stagger: .11 }, .55);
     // No celular e tablet param aqui: ficam a abertura, os títulos e a entrada dos cartões.
     // Cortina das imagens, zoom, paralaxe e o zoom do vôlei redesenham a tela a cada movimento do dedo e pesavam na rolagem.
     if (leve) {

@@ -180,6 +180,12 @@
     html.js main .bloco-claro { padding-bottom: 5rem; }
   }
 
+  /* A abertura vem pré-renderizada no HTML: logo e textos ficam escondidos até a entrada do GSAP
+     (movimento.ts), que grava o estado final inline. Sem isso o estado final piscaria antes do JS carregar. */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .hero :is([data-hero-logo], [data-hero-item]) { opacity: 0; }
+  }
+
   /* Faixa "Baixe agora" */
   .faixa { position: relative; min-height: 88svh; display: grid; align-items: end; overflow: hidden; isolation: isolate; padding: 0 var(--lado) clamp(3rem, 8vw, 6rem); }
   .faixa::before { content: ""; position: absolute; inset: 0; z-index: -1;

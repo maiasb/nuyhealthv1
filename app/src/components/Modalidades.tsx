@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Rotulo } from './ui';
+import { useHidratado } from '../hooks/useHidratado';
 
 /*
  * 02. Modalidades: lista tipográfica com foto que segue o cursor.
@@ -41,8 +42,12 @@ export default function Modalidades() {
     return () => io.disconnect();
   }, { scope: secao });
 
+  // o cursor vai para o body por portal, que não existe no HTML pré-renderizado: entra logo depois da hidratação
+  const hidratado = useHidratado();
+
   // foto que segue o cursor (só computador com mouse e sem 'reduzir movimento')
   useGSAP(() => {
+    if (!hidratado) return;
     const mm = gsap.matchMedia();
     mm.add('(min-width: 961px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
       const lista = secao.current!.querySelector<HTMLElement>('.m-lista')!;
@@ -132,7 +137,7 @@ export default function Modalidades() {
       };
     });
     return () => mm.revert();
-  }, { scope: secao });
+  }, { scope: secao, dependencies: [hidratado] });
 
   return (
     <section ref={secao} className="secao modalidades" id="modalidades" aria-labelledby="modalidades-titulo" data-cor="#07090A" data-indice="02" data-nome="Modalidades">
@@ -158,7 +163,7 @@ export default function Modalidades() {
         ))}
       </ul>
       {/* foto que segue o cursor: fora da seção (no body), para nenhuma transformação de ancestral deslocar o position:fixed */}
-      {createPortal(
+      {hidratado && createPortal(
         <div ref={cursor} className="m-cursor" aria-hidden="true">
           {ESPORTES.map(e => (
             <div key={e.k} className="m-cursor-foto" data-k={e.k}>

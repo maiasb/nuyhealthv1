@@ -1,4 +1,4 @@
-import { celular, reduz } from './ambiente';
+import { celular, noNavegador, reduz } from './ambiente';
 
 /*
  * Pausa das animações e controle dos vídeos (porte direto do script da versão estática).
@@ -18,7 +18,7 @@ const fundos = new Set<Video>();
 // Com o formulário aberto (public/js/nuy-contato.js avisa pelo evento 'nuy:modal'), vídeos e fibras de fundo
 // pausam: ficam atrás do véu escuro e só disputavam processador com a animação do modal no celular.
 let modalAberto = false;
-document.addEventListener('nuy:modal', e => { modalAberto = !!(e as CustomEvent<boolean>).detail; aplicarPausa(); });
+if (noNavegador) document.addEventListener('nuy:modal', e => { modalAberto = !!(e as CustomEvent<boolean>).detail; aplicarPausa(); });
 
 export const estaParado = () => parado || modalAberto;
 export function assinarPausa(fn: () => void) { ouvintes.add(fn); return () => { ouvintes.delete(fn); }; }
@@ -63,7 +63,7 @@ export function alternarPausa() {
 }
 
 // observadores compartilhados por todos os vídeos de fundo fora da abertura
-const temIO = 'IntersectionObserver' in window;
+const temIO = noNavegador && 'IntersectionObserver' in window;
 // no celular baixa com meia tela de antecedência (antes era 1,2 tela: vários vídeos baixando juntos na rede móvel)
 const antes = temIO ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { carregar(e.target as Video); antes!.unobserve(e.target); } }), { rootMargin: celular ? '50% 0px' : '120% 0px' }) : null;
 const naTela = temIO ? new IntersectionObserver(es => es.forEach(e => { const v = e.target as Video; v._visivel = e.isIntersecting; tocar(v); }), { rootMargin: '8% 0px' }) : null;
@@ -78,4 +78,4 @@ export function registrarFundo(v: Video) {
 }
 
 // estado inicial da página
-document.documentElement.classList.toggle('parado', parado);
+if (noNavegador) document.documentElement.classList.toggle('parado', parado);
