@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-# Sitemap: incluir a URL absoluta quando o domínio final for definido
+Sitemap: https://nuyhealth.com.br/sitemap.xml

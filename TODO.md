@@ -4,7 +4,8 @@
 
 ## Pendente
 - Respostas do cliente (e-mail de 04/12/2026), prazo pedido: domingo 06/12/2026.
-  - Domínio: "vamos usar o .com". `nuyhealth.com` e `nuyhealth.com.br` estão na Hostinger (DNS estacionado, A 2.57.91.91, conferido em 05/12/2026); só o .com.br tem MX (e-mail Hostinger, não mexer). Falta: confirmar nuyhealth.com, escolher a hospedagem (GitHub Pages agora ou Vercel após regularizar), pedir ao diretor os registros DNS ou acesso delegado; depois canonical, og:url, sitemap e noindex→index.
+  - Domínio definido (07/12/2026): **nuyhealth.com.br** (Hostinger; o mesmo domínio tem o e-mail: não tocar em MX, SPF, DKIM, DMARC). Aguardando o diretor aplicar o DNS: apagar A @ 2.57.91.91 e CNAME www→nuyhealth.com.br; criar A @ 185.199.108.153/109/110/111 e CNAME www→maiasb.github.io; TXT `_github-pages-challenge-maiasb` (gerado em GitHub Settings → Pages → Add a domain).
+  - Virada (só depois do `dig` mostrar os IPs do GitHub), num mesmo trabalho: workflow `pages.yml` com `--base=/`; `noindex` → `index,follow,max-image-preview:large` em `app/index.html`; domínio no Pages (`gh api -X PUT repos/maiasb/nuyhealthv1/pages -f cname=nuyhealth.com.br`) e HTTPS obrigatório; conferir com curl; Search Console + envio do sitemap. A partir daí odevmaia.com.br/nuyhealthv1/ redireciona para o domínio.
   - Logo: o cliente tem as marcas em SVG — receber os arquivos e trocar a reconstrução (`img/logo-*.webp`, favicon).
   - Perfil da Empresa no Google criado como "Nuy Health"; falta completar (horário comercial, telefone igual ao site, área atendida, site). Tarefa do cliente/Mário.
   - Aguardando cliente: encarregado de dados (jurídico), fornecedores do app (pagamento, mensagens, videochamada em teste; nomes quando contratados), preços/datas/links das lojas (sócios), destino das páginas antigas (cliente diz estar "privada"; confirmar a que se refere).
@@ -23,7 +24,6 @@
 - FormSubmit (provisório): adotado nos formulários e citado na política (seções 2 e 7). O site do fornecedor (operado sob a marca Devro LABS) não informa país, servidores nem retenção dos envios. Reavaliar por alternativa com garantias claras (ex.: endpoint próprio na Vercel enviando por e-mail transacional) quando houver backend ou antes do lançamento.
 - Lista de fornecedores na política (seção 7): hoje só FormSubmit. Completar com a validação jurídica: hospedagem (Vercel, EUA), e-mail do domínio (Hostinger), Google Fonts nas páginas antigas versao-2/versao-anterior (só v1) e os fornecedores do app (pagamento, IA, videochamada, mensagens, análise) quando forem contratados. Incluir também que o FormSubmit recebe o IP e dados técnicos de quem envia (observação do dev-reviewer, 2026-12-01).
 
-- SEO/domínio: definir o domínio final. Então: trocar `noindex` em `app/index.html` (e nas páginas legais, após revisão jurídica), adicionar `canonical`, `og:url`, `og:image`/`twitter:image` (imagem 1200x630 a criar), `sitemap.xml` e a linha `Sitemap:` no `app/public/robots.txt`; enviar o sitemap no Search Console.
 - JSON-LD atual é `Organization`. Endereço não será publicado (decisão de 2026-11-30). Cliente informar horário e redes sociais: então acrescentar `sameAs`, preencher os endereços em `REDES` (`app/src/lib/ambiente.ts`) para ligar os ícones da seção de parceiros (Instagram, Facebook, TikTok e YouTube, hoje sem link) e criar o Perfil da Empresa no Google como empresa que atende na região (telefone igual ao site; o cadastro do CNPJ está com (79) 9114-6836, sem o 9).
 - Revisão jurídica de `app/termos-de-uso.html` e `app/politica-de-privacidade.html`; depois trocar `noindex,nofollow` por `index,follow` nelas.
 - Performance: `favicon-512.png` (200 KB) e `logo-hero.webp` (103 KB) já estão bem comprimidos (reencode ganhou <5%); só reduzir com outra arte. Medir Lighthouse mobile (mediana de 3) e CrUX ~28 dias após publicar.
@@ -33,6 +33,8 @@
 - Pedido do Igor (WhatsApp, 2026-11-30): renomear `nuyhealth.vercel.app` → `nuyhealthv1` e `nuy4.vercel.app` → `nuyhealthv2` (configuração na Vercel, não no código).
 
 ## Feito
+
+- 2026-12-07: preparação para nuyhealth.com.br: canonical, og:url, og:image/twitter:image (`img/og-nuy-health.jpg`, 1200x630, pôster + logo da v1; a imagem da v2 parecia foto real de outra cidade), `url`/`logo` no JSON-LD, `sitemap.xml` e linha `Sitemap:` no robots.txt. `noindex` mantido até a virada.
 
 - 2026-12-05: redes sociais ligadas (e-mail do Mário, 03/12/2026): Instagram/YouTube @somosnuy, TikTok @nuyhealth, Facebook; ícones da seção Parceiros com link e `sameAs` no JSON-LD.
 
