@@ -32,15 +32,17 @@ export function iniciarMovimento(): () => void {
   atualizarFibras();
   limpezas.push(() => definirGatilhosFibras([]));
 
-  // Cabeçalho: some ao rolar para baixo, volta ao rolar para cima, perto do topo e na última seção
+  // Cabeçalho: some ao rolar para baixo, volta ao rolar para cima, perto do topo, dentro do palco da abertura
+  // (o CTA do topo fica à vista durante ela) e na última seção
   const topo = document.querySelector('.topo'), ultima = document.querySelector('#baixar'); // "Últimas notícias" escondida até haver notícias reais
   if (topo) {
     const voltar = document.querySelector('[data-voltar-topo]');
     const marcaUltima = ultima && ScrollTrigger.create({ trigger: ultima, start: 'top 75%',
       onEnter: () => voltar?.classList.add('visivel'), onLeaveBack: () => voltar?.classList.remove('visivel') });
+    const palcoAbertura = document.querySelector('.abertura') && ScrollTrigger.create({ trigger: '.abertura', start: 'top top', end: 'bottom bottom' });
     ScrollTrigger.create({ start: 0, end: 'max', onUpdate: st => {
       const y = st.scroll(), v = st.getVelocity();
-      if (y < 120 || (marcaUltima && y >= marcaUltima.start)) topo.classList.remove('recolhido');
+      if (y < 120 || (palcoAbertura && y <= palcoAbertura.end) || (marcaUltima && y >= marcaUltima.start)) topo.classList.remove('recolhido');
       else if (v > 40) topo.classList.add('recolhido');
       else if (v < -40) topo.classList.remove('recolhido');
     } });
@@ -107,7 +109,7 @@ export function iniciarMovimento(): () => void {
 
     // Abertura em palco parado: a tela fica fixa e a rolagem só move os elementos em profundidade.
     // O logo vem em direção à câmera, o vídeo dos atletas se afasta, o ciclismo surge de dentro e a frase chega.
-    // Com 'reduzir movimento' a mesma sequência acontece só com troca de opacidade, sem zoom.
+    // Com 'reduzir movimento' não há palco (Abertura.tsx): tudo fica no lugar, só o vídeo dos atletas, sem ciclismo.
     const vAtletas = document.querySelector<Video>('[data-video-abertura="atletas"]'), vCiclismo = document.querySelector<Video>('[data-video-abertura="ciclismo"]');
     if (vAtletas) registrarAbertura(vAtletas);
     if (vCiclismo) registrarAbertura(vCiclismo);
@@ -116,27 +118,21 @@ export function iniciarMovimento(): () => void {
       if (vAtletas) { vAtletas._visivel = naAbertura && p < .55; tocar(vAtletas); }
       if (vCiclismo) { vCiclismo._visivel = naAbertura && p > .22; tocar(vCiclismo); }
     };
-    const palco = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.abertura', start: 'top top', end: 'bottom bottom', scrub: move ? .6 : true,
-      onUpdate: st => videosAbertura(st.progress) } });
+    const palco = move ? gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.abertura', start: 'top top', end: 'bottom bottom', scrub: .6,
+      onUpdate: st => videosAbertura(st.progress) } }) : null;
     // os vídeos da abertura tocam enquanto qualquer parte dela está na tela
     ScrollTrigger.create({ trigger: '.abertura', start: 'top bottom', end: 'bottom top',
-      onToggle: st => { naAbertura = st.isActive; videosAbertura(palco.scrollTrigger!.progress); } });
+      onToggle: st => { naAbertura = st.isActive; videosAbertura(palco?.scrollTrigger?.progress ?? 0); } });
     videosAbertura(0);
-    palco.fromTo('.hero [data-hero-item]', { autoAlpha: 1 }, { autoAlpha: 0, duration: .12, ease: MOV.sai, immediateRender: false }, 0);
-    if (move) {
-      palco.to('[data-hero-zoom]', { scale: 8, duration: .5, ease: 'power2.in' }, 0)
-        .to('[data-hero-zoom]', { autoAlpha: 0, duration: .12 }, .38)
-        .fromTo('.hero-midia', { scale: 1 }, { scale: 1.35, duration: .5, ease: 'power1.in' }, 0)
-        .to('.hero-midia', { autoAlpha: 0, duration: .2 }, .3)
-        .fromTo('[data-rede-fundo]', { autoAlpha: 0, scale: 1.7 }, { autoAlpha: 1, scale: 1, duration: .45, ease: 'power2.out' }, .3)
-        .fromTo('[data-rede-frase]', { autoAlpha: 0, scale: .72 }, { autoAlpha: 1, scale: 1, duration: .2, ease: MOV.entra }, .62);
-    } else {
-      palco.to('[data-hero-zoom]', { autoAlpha: 0, duration: .15 }, .2)
-        .to('.hero-midia', { autoAlpha: 0, duration: .15 }, .3)
-        .fromTo('[data-rede-fundo]', { autoAlpha: 0 }, { autoAlpha: 1, duration: .15 }, .3)
-        .fromTo('[data-rede-frase]', { autoAlpha: 0 }, { autoAlpha: 1, duration: .15 }, .6);
-    }
-    palco.to({}, { duration: .15 }, .85); // segura a frase um pouco antes de liberar a página
+    // botões e "Pré-lançamento" (data-hero-fixo) não saem: o CTA fica à vista o palco inteiro
+    palco?.fromTo('.hero [data-hero-item]:not([data-hero-fixo])', { autoAlpha: 1 }, { autoAlpha: 0, duration: .12, ease: MOV.sai, immediateRender: false }, 0)
+      .to('[data-hero-zoom]', { scale: 8, duration: .5, ease: 'power2.in' }, 0)
+      .to('[data-hero-zoom]', { autoAlpha: 0, duration: .12 }, .38)
+      .fromTo('.hero-midia', { scale: 1 }, { scale: 1.35, duration: .5, ease: 'power1.in' }, 0)
+      .to('.hero-midia', { autoAlpha: 0, duration: .2 }, .3)
+      .fromTo('[data-rede-fundo]', { autoAlpha: 0, scale: 1.7 }, { autoAlpha: 1, scale: 1, duration: .45, ease: 'power2.out' }, .3)
+      .fromTo('[data-rede-frase]', { autoAlpha: 0, scale: .72 }, { autoAlpha: 1, scale: 1, duration: .2, ease: MOV.entra }, .62)
+      .to({}, { duration: .15 }, .85); // segura a frase um pouco antes de liberar a página
 
     // Títulos: cada linha sobe por trás de uma máscara (com 'reduzir movimento', só aparece)
     document.querySelectorAll('[data-titulo]').forEach(t => {

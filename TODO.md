@@ -14,7 +14,7 @@
 - Revisão (opcional): link `#videos` em `app/src/lib/movimento.ts` não move o foco nem atualiza o hash e ignora Ctrl/Cmd+clique.
 
 - UX-01 (parcial): H1 visível no hero desde 2026-12-07; falta o cliente escolher a assinatura principal ("Conexões para viver melhor" × "Treine junto. Evolua conectado."). dev-uiux aprovar tamanho/espaçamento do H1 entre logo e slogan.
-- UX-03: CTAs da abertura somem cedo — ~3 telas sem CTA.
+- UX-03 (implementada 2026-12-07): validar em aparelho real o item 5 de `docs/design/abertura-cta.md` (barra de endereço iOS/Android, peteleco de rolagem, toque durante a inércia, fluidez do zoom, iPhone SE/deitado, contraste do "Quero ser parceiro" sobre o vídeo — CA-V9). Não conferido no navegador: modo reduzir movimento (CA-V7) e teclado (CA-V8).
 - Retirar o aviso "Versão preliminar, em revisão" das páginas legais após a revisão do advogado. Validar com advogado: exceção de guarda por obrigação legal e eliminação de dados de menor (Política §11, comentário no HTML).
 - Política §2 e §6 refletem o formulário atual (cidade/UF do IBGE com padrão Itabaiana/SE); se `nuy-contato.js` mudar (campos, cidade, FormSubmit), reajustar a política no mesmo trabalho.
 - Antes de divulgar (v1 e v2): envio de teste combinado com o cliente. O primeiro envio manda um e-mail de ativação do FormSubmit para `comercial@nuyhealth.com.br`; alguém precisa clicar no link para liberar o recebimento. Validar sucesso/erro.
@@ -29,6 +29,8 @@
 
 
 ## Feito
+
+- 2026-12-07: UX-03 (spec do dev-uiux em `docs/design/abertura-cta.md`): botões do hero e "Pré-lançamento" visíveis e clicáveis em toda a abertura; cabeçalho não recolhe durante o palco; palco 330vh→230vh (≥768px) e 260vh→200vh (<768px), mesmos marcos da timeline; com reduzir movimento a abertura vira fluxo normal. Conferido no preview em 360×640, 390×844, 768 e 1422 px: botões clicáveis em 0/25/50/75/98% (elementFromPoint), altura 2,0/2,3×, frase 82–129 px acima dos botões, sem erro no console.
 
 - 2026-12-07: SEO da home: pré-renderização no build (plugin `nuy-pre-renderizar` em `vite.config.ts` + `src/entry-server.tsx`, `hydrateRoot` em `main.tsx`; código que lia o navegador passou para efeitos/`useHidratado`); H1 visível "Parceiros de treino, quadras e eventos em Itabaiana/SE, num só app" (logo fora do h1, com alt); title "App de esportes e treino em Itabaiana/SE | NUY Health" (trocado no mesmo dia, a pedido do Caio, por "NUY - Treine junto. Evolua conectado.") e nova description; removidas `versao-2.html`, `versao-anterior.html` e os scripts que só elas usavam (QA-06). Conferido no preview: sem erro de hidratação no console, vídeos e modal ok, 360px e 390px sem corte.
 
