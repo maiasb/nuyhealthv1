@@ -5,7 +5,6 @@
 ## Pendente
 - Respostas do cliente (e-mail de 04/12/2026), prazo pedido: domingo 06/12/2026.
   - Search Console: cadastrar nuyhealth.com.br e enviar https://nuyhealth.com.br/sitemap.xml (precisa do login Google).
-  - Hostinger → Domínios → nuyhealth.com.br → Redirecionamentos: há um redirecionamento 301 de nuyhealth.com.br para "https://fredgentil@gmail.com" (configurado por outra pessoa). Hoje está inerte porque o A aponta para o GitHub, mas confirmar com o cliente e remover para não voltar a valer.
   - Logo: o cliente tem as marcas em SVG — receber os arquivos e trocar a reconstrução (`img/logo-*.webp`, favicon).
   - Perfil da Empresa no Google criado como "Nuy Health"; falta completar (horário comercial, telefone igual ao site, área atendida, site). Tarefa do cliente/Mário.
   - Aguardando cliente: encarregado de dados (jurídico), fornecedores do app (pagamento, mensagens, videochamada em teste; nomes quando contratados), preços/datas/links das lojas (sócios), destino das páginas antigas (cliente diz estar "privada"; confirmar a que se refere).
@@ -33,6 +32,8 @@
 - Pedido do Igor (WhatsApp, 2026-11-30): renomear `nuyhealth.vercel.app` → `nuyhealthv1` e `nuy4.vercel.app` → `nuyhealthv2` (configuração na Vercel, não no código).
 
 ## Feito
+
+- 2026-12-07: removido na Hostinger o redirecionamento 301 nuyhealth.com.br → "https://fredgentil@gmail.com" (mandava ao Gmail quem ainda tinha o IP antigo em cache). Zona conferida depois: A do GitHub, sem AAAA, MX e www intactos.
 
 - 2026-12-07: virada para nuyhealth.com.br: workflow do Pages com `--base=/`, home com `index,follow,max-image-preview:large`, domínio no Pages do `maiasb/nuyhealthv1` com certificado emitido (apex e www) e HTTPS obrigatório. Conferido com curl nos IPs do GitHub: home, assets, sitemap e robots 200; http→https e www→apex 301; odevmaia.com.br/nuyhealthv1/ → nuyhealth.com.br.
 
