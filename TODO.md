@@ -4,7 +4,8 @@
 
 ## Pendente
 - Respostas do cliente (e-mail de 04/12/2026), prazo pedido: domingo 06/12/2026.
-  - Virada (DNS já aponta para o GitHub e o domínio está verificado), num mesmo trabalho: workflow `pages.yml` com `--base=/`; `noindex` → `index,follow,max-image-preview:large` em `app/index.html`; domínio no Pages (`gh api -X PUT repos/maiasb/nuyhealthv1/pages -f cname=nuyhealth.com.br`) e HTTPS obrigatório; conferir com curl; Search Console + envio do sitemap. A partir daí odevmaia.com.br/nuyhealthv1/ redireciona para o domínio.
+  - Search Console: cadastrar nuyhealth.com.br e enviar https://nuyhealth.com.br/sitemap.xml (precisa do login Google).
+  - Hostinger → Domínios → nuyhealth.com.br → Redirecionamentos: há um redirecionamento 301 de nuyhealth.com.br para "https://fredgentil@gmail.com" (configurado por outra pessoa). Hoje está inerte porque o A aponta para o GitHub, mas confirmar com o cliente e remover para não voltar a valer.
   - Logo: o cliente tem as marcas em SVG — receber os arquivos e trocar a reconstrução (`img/logo-*.webp`, favicon).
   - Perfil da Empresa no Google criado como "Nuy Health"; falta completar (horário comercial, telefone igual ao site, área atendida, site). Tarefa do cliente/Mário.
   - Aguardando cliente: encarregado de dados (jurídico), fornecedores do app (pagamento, mensagens, videochamada em teste; nomes quando contratados), preços/datas/links das lojas (sócios), destino das páginas antigas (cliente diz estar "privada"; confirmar a que se refere).
@@ -32,6 +33,8 @@
 - Pedido do Igor (WhatsApp, 2026-11-30): renomear `nuyhealth.vercel.app` → `nuyhealthv1` e `nuy4.vercel.app` → `nuyhealthv2` (configuração na Vercel, não no código).
 
 ## Feito
+
+- 2026-12-07: virada para nuyhealth.com.br: workflow do Pages com `--base=/`, home com `index,follow,max-image-preview:large`, domínio no Pages do `maiasb/nuyhealthv1` com certificado emitido (apex e www) e HTTPS obrigatório. Conferido com curl nos IPs do GitHub: home, assets, sitemap e robots 200; http→https e www→apex 301; odevmaia.com.br/nuyhealthv1/ → nuyhealth.com.br.
 
 - 2026-12-07: DNS de nuyhealth.com.br na Hostinger: removidos A @ 2.57.91.91, AAAA @ 2a02:4780:84::32 e CNAME www→nuyhealth.com.br; criados A @ 185.199.108–111.153, CNAME www→maiasb.github.io e TXT `_github-pages-challenge-maiasb`. E-mail (MX, SPF, DKIM, DMARC) e Resend intactos. Domínio verificado em GitHub Settings → Pages. Conferido no autoritativo e no 8.8.8.8.
 
