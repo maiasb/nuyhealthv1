@@ -6,7 +6,8 @@
 - Fora do escopo por enquanto (decisão de 2026-12-07): Vercel e repositório do Igor. Itens retomados só quando o Caio pedir.
 - Respostas do cliente (e-mail de 04/12/2026), prazo pedido: domingo 06/12/2026.
   - SEO, medir depois da publicação (dev-performance-seo): LCP antes/depois da pré-renderização; os selos App Store/Google Play do rodapé agora saem com `<link rel="preload">` (React 19 no renderToString) — avaliar `loading="lazy"` neles. Opcional (dev-tests): e2e que abre o build e falha com erro de hidratação no console.
-  - Search Console: cadastrar nuyhealth.com.br e enviar https://nuyhealth.com.br/sitemap.xml (precisa do login Google).
+  - Search Console (divisão combinada em 2026-12-11): a NUY cadastra nuyhealth.com.br na conta Google dela e nos passa o código TXT de verificação; nós colocamos o TXT no DNS da Hostinger (DNS é nosso; não tocar em MX, SPF, DKIM, DMARC). Depois que a NUY nos adicionar como usuário: enviar https://nuyhealth.com.br/sitemap.xml e acompanhar.
+  - Resumo de SEO e pontos para o Perfil da Empresa no Google enviados ao time da NUY em documento (2026-12-11): telefone (79) 99114-6836 igual ao site, perfil de área atendida sem endereço, nome "NUY Health", horário exato (trazer para o site), mesmas redes. Pendente decisão do cliente: title com "Itabaiana/SE".
   - Logo: o cliente tem as marcas em SVG — receber os arquivos e trocar a reconstrução (`img/logo-*.webp`, favicon).
   - Perfil da Empresa no Google criado como "Nuy Health"; falta completar (horário comercial, telefone igual ao site, área atendida, site). Tarefa do cliente/Mário.
   - Aguardando cliente: encarregado de dados (jurídico), fornecedores do app (pagamento, mensagens, videochamada em teste; nomes quando contratados), preços/datas/links das lojas (sócios), destino das páginas antigas (cliente diz estar "privada"; confirmar a que se refere).
